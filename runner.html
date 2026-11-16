@@ -276,8 +276,9 @@ const CH = [
    <li>Ran founder's-office operations, and built pitch decks and a 200+ firm investor database for fundraising.</li></ul>
   <div class="chips"><span class="chip">6 partners</span><span class="chip">2 carrier APIs live</span><span class="chip">200+ investor database</span></div>`},
  {year:'2026', nav:'Mentoring', eyebrow:'2026 · Giving it back', title:'Lighting the way for the next founders',
-  role:'Mentor, Samsung Solve for Tomorrow 2026',
+  role:'Mentor to Samsung Solve for Tomorrow founders, 2025 and 2026',
   html:`<ul>
+   <li>Mentored <b>Percevia</b> (Tushar Shaw), AI smart glasses for the visually impaired. It won ₹25 lakh at Samsung Solve for Tomorrow 2025.</li>
    <li>Mentored <b>QuantHunt</b>, an AI post-quantum cyber-risk platform. It became 1 of 4 national winners from 34,000+ team registrations.</li>
    <li>Also supported IndieJeanous, a textile-waste upcycling startup and SFT 2026 Top 5 in Environmental Sustainability.</li>
    <li>Jury member, Blue Sinks climate storytelling competition by Climating° (Feb 2026).</li></ul>
@@ -661,6 +662,7 @@ $('#world').addEventListener('click', hideTip);
   [[3.2, 7.5, 1, 0.5], [-3, 6.4, 2, 0.26], [-2.2, 8.2, -1.5, 0.22], [3.6, 5.4, -2, 0.22]].forEach(([x, y, z, s], k) => { const st = put(g, new THREE.OctahedronGeometry(s), glow(k ? 0xfff3c4 : 0xffd24a, k ? 1.2 : 2), x, y, z); stars.push(st); });
   ticks.push(t => stars.forEach((s, k) => { s.rotation.y = t * (0.8 + k * 0.2); s.position.y += Math.sin(t * 1.5 + k) * 0.003; }));
   put(g, G.box(1.2, 0.8, 1), M(0x4a557a), -2.6, 0.4, 1.8); put(g, G.pyr(), M(0x0f766e), -2.6, 1.1, 1.8, [1.5, 0.6, 1.3]);
+  hot(8, g, -3.4, 5.2, 1, 'Percevia', 'AI smart glasses for the visually impaired, by Tushar Shaw. Won ₹25 lakh at Samsung Solve for Tomorrow 2025.');
   hot(8, g, 3.2, 8.4, 1, 'QuantHunt', 'An AI post-quantum cyber-risk platform. 1 of 4 national winners of Samsung Solve for Tomorrow 2026, from 34,000+ team registrations.');
   hot(8, g, -3, 7.1, 2, 'IndieJeanous', 'A textile-waste upcycling startup. SFT 2026 Top 5 in Environmental Sustainability.');
   hot(8, g, 0, 4.2, 1.1, 'On the jury', 'Jury member, Blue Sinks climate storytelling competition by Climating° (Feb 2026).');
