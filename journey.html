@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tusharika Sahu | The Journey</title>
+<meta name="description" content="Sit down for a coffee with Tusharika Sahu: product and founder's-office operator, sustainability founder. A coffee, a laptop, and ten chapters from Raipur to what comes next.">
+<meta name="theme-color" content="#0b3d38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23fff' text-anchor='middle'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#17231f; --muted:#56655f; --accent:#0f766e; --accent-dark:#0b5a54; --accent-soft:#d6ece7; --glow:#5eead4;
+  --card:#fffdf8; --line:rgba(23,35,31,.13);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --gold:#c9962b; --navy:#14304a; --leaf:#3f8f5a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:16px/1.55 var(--sans);color:var(--ink);background:radial-gradient(120% 95% at 32% 30%,#1a6b62 0%,#0b3d38 48%,#061f1d 100%) #0b3d38}
+canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none}
+a{color:var(--accent-dark)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px;border-radius:8px}
+
+.top{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.01em}
+.top-actions{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:.86rem;font-weight:600;text-decoration:none}
+.pill:hover{background:#fff}
+.pill.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+#place{position:fixed;z-index:5;left:24px;top:74px;color:#fff;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;max-width:46vw}
+.started #place{opacity:1}
+#place.swap{opacity:0;transform:translateY(8px)}
+#place span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f0c35a;margin-bottom:2px}
+#place b{display:block;font-family:var(--serif);font-size:clamp(1.35rem,3vw,2.3rem);line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+#place small{display:block;font-size:.86rem;opacity:.9;margin-top:3px}
+
+#bubble{position:fixed;z-index:5;left:0;top:0;background:#fff;color:var(--ink);padding:7px 12px;border-radius:14px;font-size:.82rem;font-weight:600;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;max-width:210px;text-align:center}
+#bubble.show{opacity:1}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;margin-left:-6px;background:#fff;transform:rotate(45deg)}
+
+/* the chapter card is her laptop window */
+#sheet{position:fixed;z-index:4;right:24px;top:70px;bottom:22px;width:min(450px,40vw);display:flex;flex-direction:column;background:var(--card);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.45);opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .5s,transform .5s;overflow:hidden}
+.started #sheet{opacity:1;transform:none;pointer-events:auto}
+.win{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#10211e;color:#bfe0d9;font:600 .72rem ui-monospace,SFMono-Regular,Consolas,monospace;flex:none}
+.win .dots{display:flex;gap:5px}.win .dots i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.win .dots i:nth-child(2){background:#febc2e}.win .dots i:nth-child(3){background:#28c840}
+.win #tab{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rail{display:flex;gap:5px;padding:10px 14px 8px;overflow-x:auto;flex:none;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#rail::-webkit-scrollbar{display:none}
+#rail button{flex:none;height:28px;min-width:28px;padding:0 7px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--muted);font-size:.7rem;font-weight:700;display:flex;align-items:center;gap:5px}
+#rail button span{display:none}
+#rail button.active{background:var(--accent);border-color:var(--accent);color:#fff;padding:0 11px}
+#rail button.active span{display:inline}
+#rail button.seen:not(.active){border-color:var(--gold);color:#7a5a12}
+#panels{flex:1;overflow-y:auto;padding:12px 20px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.panel{display:none}
+.panel.show{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.navrow{display:flex;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none;background:var(--card)}
+.navrow .btn{padding:9px 16px}
+.navrow .btn[disabled]{opacity:.35;pointer-events:none}
+
+.hero{display:block;position:relative;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;margin:0 0 14px;aspect-ratio:2/1;background:#143}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.hero:hover img{transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,20,18,.82),rgba(4,20,18,0) 58%)}
+.hero .where{position:absolute;z-index:1;left:12px;right:12px;bottom:9px;color:#fff;text-align:left}
+.hero .where b{display:block;font-family:var(--serif);font-size:1.3rem;line-height:1.15}
+.hero .where small{display:block;font-size:.8rem;opacity:.92}
+.hero .zoom{position:absolute;z-index:1;top:8px;right:8px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.hintp{display:none}
+.pcs{display:grid;gap:6px}
+.pc{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.pc summary{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 8px;font-weight:700;font-size:.87rem;cursor:pointer;list-style:none;min-height:44px}
+.pc summary::-webkit-details-marker{display:none}
+.pc summary>span:last-of-type{flex:1}
+.pc summary::after{content:"+";font-size:1.1rem;color:var(--accent);font-weight:700}
+.pc[open] summary::after{content:"–"}
+.pc p{margin:0;padding:2px 14px 12px 14px;font-size:.89rem}
+.pc.org summary{background:var(--navy);color:#fff}
+.pc.org summary::after{color:#f0c35a}
+.pc.org[open] p{padding-top:10px}
+.pb{width:28px;height:28px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:.56rem;flex:none;overflow:hidden}
+.pb:empty::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.pb i{font-style:normal;font-weight:800}
+.pb img{width:100%;height:100%;object-fit:contain;padding:3px;background:#fff}
+.pb.lg{width:64px;border-radius:7px;background:#fff}
+.pc.org .pb{background:#fff;color:var(--navy)}
+.panel .eyebrow b{color:var(--gold);font-weight:800}
+.gal{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.gal button{width:68px;height:50px;padding:0;border:2px solid #fff;border-radius:9px;overflow:hidden;background:#e8eee9;box-shadow:0 2px 8px rgba(10,30,26,.2);transition:transform .15s}
+.gal button:hover{transform:scale(1.08) rotate(-2deg)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.chip.green{background:#dcefdc;color:#24613a}.chip.gold{background:#f6e9c8;color:#7a5a12}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.pillar{border-radius:12px;padding:12px}.pillar.s{background:#e6f3e6}.pillar.t{background:#f8efd6}
+.pillar h3{margin:0 0 8px}.pillar.s h3{color:#24613a}.pillar.t h3{color:#7a5a12}
+.pillar .chip{background:#fff}
+.me{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid #fff;box-shadow:0 8px 28px rgba(10,30,26,.22);margin-bottom:14px}
+.me.av{width:150px;height:150px;border-radius:0;border:0;box-shadow:none;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 18px rgba(10,30,26,.25));margin-bottom:6px}
+.me.sm{width:58px;height:58px;float:right;margin:0 0 6px 10px;border-width:3px}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(8,20,18,.92);display:none;place-items:center;padding:16px}
+#lb.show{display:grid}
+#lb figure{margin:0;text-align:center;max-width:96vw}
+#lb img{max-width:92vw;max-height:78vh;border-radius:10px;border:5px solid #fff;box-shadow:0 20px 70px rgba(0,0,0,.5)}
+#lb figcaption{color:#eaf6f3;font-size:.9rem;margin-top:12px}
+#lb .nav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.3rem;color:var(--ink)}
+#lb .prev{left:14px}#lb .next{right:14px}#lb .x{position:fixed;top:14px;right:14px;transform:none}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent-dark);font-weight:600;font-size:.88rem;text-decoration:none}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark)}
+
+#fallback{display:none;position:fixed;inset:0;z-index:30;background:#fbfaf6;place-items:center;text-align:center;padding:24px}
+#run{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;opacity:0;pointer-events:none;background:#f6d9c2}
+#run.on{opacity:1;pointer-events:auto}
+#fade{position:fixed;inset:0;z-index:21;background:#f6d9c2;opacity:0;pointer-events:none;transition:opacity .7s ease}
+#fade.on{opacity:1}
+#desk{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 30% 15%,#17635b,#0a312d 60%,#061f1d);color:#fff;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;overflow:auto}
+#desk.on{opacity:1;visibility:visible}
+.dbar{display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(0,0,0,.38);font:600 .76rem ui-monospace,SFMono-Regular,Consolas,monospace;color:#bfe0d9;flex:none}
+.dbar .dots{display:flex;gap:5px}.dbar .dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.dbar .dots i:nth-child(2){background:#febc2e}.dbar .dots i:nth-child(3){background:#28c840}
+.dbody{width:min(1060px,100%);margin:auto;padding:22px 20px 30px}
+.dbody h2{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.15;margin:0 0 6px}
+.dbody p{margin:0 0 18px;color:#cfe5e0}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tile{position:relative;aspect-ratio:4/3;border:0;border-radius:12px;overflow:hidden;padding:0;background:#143;color:#fff;text-align:left;transition:transform .2s,box-shadow .2s}
+#desk.on .tile{animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px) scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,20,18,.88),rgba(4,20,18,0) 62%)}
+.tile span{position:absolute;z-index:1;left:10px;right:8px;bottom:8px;font-weight:700;font-size:.92rem;line-height:1.2}
+.tile span small{display:block;font-weight:700;font-size:.66rem;color:#f0c35a;letter-spacing:.08em;margin-bottom:2px}
+.dock{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+#desk .btn{color:#fff;border-color:rgba(255,255,255,.45)}#desk .btn:hover{background:rgba(255,255,255,.12)}
+#desk .btn.primary{background:#f0c35a;border-color:#f0c35a;color:#1c1606}#desk .btn.primary:hover{background:#ffd775}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr);gap:9px}.dbody{padding:16px 14px 26px}.tile{aspect-ratio:16/10}}
+#skip{opacity:0;pointer-events:none;transition:opacity .4s}
+.started #skip{opacity:1;pointer-events:auto}
+#step{position:fixed;z-index:5;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);color:#fff;font-size:.86rem;font-weight:600;letter-spacing:.03em;background:rgba(6,31,29,.6);padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .4s;white-space:nowrap;pointer-events:none}
+.started #step{opacity:1}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,rgba(6,31,29,.9),rgba(6,31,29,.72) 60%,rgba(6,31,29,.5));color:#fff;transition:opacity .9s,visibility .9s;overflow:auto}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .in{max-width:720px}
+#intro .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--glow);margin:0 0 14px}
+#intro .eyebrow i{font-style:normal;color:#f0c35a}
+#intro h1{font-family:var(--serif);font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.015em}
+#intro h1 em{font-style:normal;color:var(--glow)}
+#intro p{font-size:clamp(1rem,1.8vw,1.2rem);color:#d5e8e3;margin:0 auto 26px;max-width:34em}
+#intro .btn{font-size:1rem;padding:13px 26px;background:#f0c35a;border-color:#f0c35a;color:#1c1606}
+#intro .btn:hover{background:#ffd775}
+#intro .how{margin-top:20px;font-size:.84rem;color:#b9d3cd}
+#intro .how a{color:#fff}
+.me.av{filter:drop-shadow(0 8px 22px rgba(0,0,0,.5))}
+
+@media (max-width:820px){
+  .top{padding:9px 12px}
+  .brand{font-size:1.02rem}
+  .pill{padding:6px 11px;font-size:.78rem}
+  .pill.hide-s{display:none}
+  #place{left:14px;top:52px;max-width:70vw}
+  #place b{font-size:1.3rem}
+  #place small{font-size:.76rem}
+  #sheet{left:0;right:0;bottom:0;top:auto;width:auto;height:52vh;height:52dvh;border-radius:18px 18px 0 0}
+  .win{padding:7px 14px}
+  #rail{padding:8px 12px 7px}
+  #panels{padding:10px 16px 14px}
+  .hero{aspect-ratio:2.7/1}
+  .pillars{grid-template-columns:1fr}
+  .me.av{width:118px;height:118px}
+  #qv dl{grid-template-columns:1fr}#qv dd{margin-bottom:8px}
+  #bubble{font-size:.74rem;max-width:170px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  #sheet{left:auto;right:8px;top:48px;bottom:8px;width:46vw;height:auto;border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){.panel.show{animation:none}#sheet,#intro{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<div class="top">
+  <a class="brand" href="journey.html">Tusharika Sahu</a>
+  <div class="top-actions">
+    <button class="pill" id="skip">Skip to the journey →</button>
+    <a class="pill hide-s" href="resume.pdf" download>Resume</a>
+  </div>
+</div>
+<div id="place" aria-hidden="true"><span>Outside the window</span><b id="plname"></b><small id="plsub"></small></div>
+<div id="bubble"></div>
+<div id="step" aria-live="polite"></div>
+
+<div id="intro">
+  <div class="in">
+    <img class="me av" src="img/avatar.png" alt="Tusharika Sahu, illustrated">
+    <p class="eyebrow">Sustainability <i>×</i> <i>Strategy</i> · ten chapters</p>
+    <h1>Tusharika <em>Sahu</em></h1>
+    <p>Product &amp; Founder's Office operator. 0→1 for early-stage startups. Sustainability founder. Let's grab a coffee, and I'll take you through my journey.</p>
+    <button class="btn primary" id="begin">Grab a coffee with me →</button>
+    <div class="how">A short café scene, then the journey opens inside my laptop · skip any time</div>
+    <div class="how"><a href="index.html">In a hurry? Read everything on one page</a></div>
+  </div>
+</div>
+<div id="desk" role="dialog" aria-label="Tusharika's laptop">
+  <div class="dbar"><span class="dots"><i></i><i></i><i></i></span><span>tusharika's laptop · the journey</span></div>
+  <div class="dbody">
+    <h2>Pick a chapter, or start from the top</h2>
+    <p>Ten chapters, 2019 to now. Tap any one and step inside.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="dock"><button class="btn primary" id="start">Start from the beginning →</button><a class="btn" href="resume.pdf" download>Resume</a><a class="btn" href="https://www.linkedin.com/in/sahutusharika" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="mailto:sahutusharika@gmail.com">Email me</a><a class="btn" href="index.html">One-page version</a></div>
+  </div>
+</div>
+<iframe id="run" title="The journey" tabindex="-1"></iframe>
+<div id="fade"></div>
+
+<div id="fallback"><div><h1 style="font-family:Georgia,serif">Tusharika Sahu</h1><p>This 3D journey needs WebGL, which isn't available here.</p><p><a href="index.html">Open the one-page portfolio instead →</a></p></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sst = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const small = () => innerWidth < 820;
+const num = i => String(i + 1).padStart(2, '0');
+const CH = [['Raipur', '2019'], ['CMR University', '2023'], ['Singapore', 'Nov 2023'], ['Bio-D', '2024'], ['Malaysia', '2024'], ['Future Founders', '2024–25'], ['Govt. of Karnataka', '2025–26'], ['Keystone', '2026'], ['Mentoring', '2026'], ["What's next", 'Next']].map(([nav, year]) => ({ nav, year }));
+// what is outside the café window: real photos, credited on the journey's photo viewer
+const PLACES = [
+ ['Chhattisgarh', 'Chitrakote Falls, Bastar', 'Chitrakote Falls, Bastar, Chhattisgarh. Photo: Shaswat Nimesh, CC BY-SA 4.0'],
+ ['Bengaluru, Karnataka', 'Bangalore Palace', 'Bangalore Palace, Bengaluru. Photo: YathinKumar11, CC BY-SA 4.0'],
+ ['Singapore', 'Marina Bay', 'Marina Bay, Singapore. Photo: Benh Lieu Song, CC BY-SA 4.0'],
+ ['Rice straw, after harvest', 'What Bio-D is made from', 'Rice straw drying after harvest, the raw material behind Bio-D. Photo: Masaki Ikeda, public domain'],
+ ['Malaysia', 'Petronas Twin Towers, Kuala Lumpur', 'Petronas Twin Towers, Kuala Lumpur, Malaysia. Photo: CEphoto, Uwe Aranas, CC BY-SA 3.0'],
+ ['Bengaluru, Karnataka', 'UB City at night', 'UB City at night, Bengaluru. Photo: Saad Faruque, CC BY 2.0'],
+ ['Bengaluru, Karnataka', 'Vidhana Soudha', 'Vidhana Soudha, Bengaluru. Photo: Moheen Reeyad, CC BY-SA 4.0'],
+ ['Bengaluru, Karnataka', 'The city skyline at night', 'Bengaluru skyline at night. Photo: Saad Faruque, CC BY-SA 2.0'],
+ ['Bengaluru, Karnataka', 'Lalbagh Glass House', 'Lalbagh Glass House, Bengaluru. Photo: PrasanthR, public domain'],
+ ['Karnataka', 'Sunrise at Nandi Hills', 'Sunrise over the clouds at Nandi Hills, Karnataka. Photo: Sri Chakra Pranav (edit: Unpetitprole), CC BY-SA 4.0']
+];
+/* ============ SCENE ============ */
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: $('#world'), antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { $('#fallback').style.display = 'grid'; $('#intro').style.display = 'none'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const SHADOWS = true;
+const scene = new THREE.Scene(), world = new THREE.Group(); scene.add(world);
+// isometric: an orthographic camera looking down the room's open corner
+const camera = new THREE.OrthographicCamera(-6, 6, 6, -6, 0.1, 200);
+const CEN = new THREE.Vector3(0, 1.4, -0.5);
+camera.position.copy(CEN).addScaledVector(new THREE.Vector3(1, 0.8, 1).normalize(), 60); camera.lookAt(CEN); camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+const hemi = new THREE.HemisphereLight(0xfff1dc, 0x4a382c, 0.62); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe6c4, 0.8); sun.position.set(6, 12, 9); sun.castShadow = true;
+sun.shadow.mapSize.set(small() ? 1024 : 2048, small() ? 1024 : 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+{ const c = sun.shadow.camera; c.left = -8; c.right = 8; c.top = 8; c.bottom = -8; c.near = 1; c.far = 45; } scene.add(sun);
+const lamp = new THREE.PointLight(0xffc56e, 0, 10); lamp.position.set(1.3, 2.7, -1.6); scene.add(lamp);
+const TL = new THREE.TextureLoader(), ticks = [];
+
+/* helpers */
+const lin = h => new THREE.Color(h).convertSRGBToLinear();
+const M = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: lin(color), roughness: 0.82, metalness: 0 }, o));
+const B = (color, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: lin(color) }, o));
+const G = {
+  box: (w, h, d) => new THREE.BoxGeometry(w, h, d),
+  cyl: (a, b, h, s = 20) => new THREE.CylinderGeometry(a, b, h, s),
+  cone: (r, h, s = 20) => new THREE.ConeGeometry(r, h, s),
+  sph: (r, w = 16, h = 12) => new THREE.SphereGeometry(r, w, h)
+};
+function put(parent, geo, mat, x = 0, y = 0, z = 0, s) {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+  if (SHADOWS && !mat.isMeshBasicMaterial && !mat.transparent) { m.castShadow = true; m.receiveShadow = true; }
+  if (s) m.scale.set(s[0], s[1], s[2]);
+  parent.add(m); return m;
+}
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; t.userData = { c, x }; return t; }
+const act = (o, a) => { o.userData.act = a; return o; };
+
+/* ---- the café ---- */
+const TEAL = 0x0e5a52, WAL = 0x4b2a17, OAK = 0xd9a566, MUS = 0xd8941f, INK = 0x16211e;
+// floor: oak planks
+const woodT = canvasTex(512, 512, (c, w, h) => {
+  const sh = ['#b9783f', '#a96a34', '#c0803f', '#9f6231', '#b27139'];
+  for (let r = 0; r < 8; r++) { let x = -((r * 137) % 200); let k = r; while (x < w) { const len = 150 + ((k * 61) % 110); c.fillStyle = sh[k % 5]; c.fillRect(x, r * 64, len, 64); c.fillStyle = 'rgba(50,25,8,.45)'; c.fillRect(x + len - 2, r * 64, 2, 64); x += len; k++; } c.fillStyle = 'rgba(50,25,8,.5)'; c.fillRect(0, r * 64, w, 2); }
+});
+woodT.wrapS = woodT.wrapT = THREE.RepeatWrapping; woodT.repeat.set(3, 2.2);
+put(world, G.box(7.6, 0.3, 5.4), new THREE.MeshStandardMaterial({ map: woodT, roughness: 0.7 }), 0, -0.15, -0.5);
+put(world, G.box(7.95, 0.5, 5.75), M(0x08332f), -0.1, -0.55, -0.6);
+// left wall with the menu board
+put(world, G.box(0.25, 3.9, 5.4), M(TEAL), -3.925, 1.95, -0.5);
+put(world, G.box(0.06, 0.16, 5.4), M(WAL), -3.77, 0.08, -0.5);
+const menuT = canvasTex(768, 512, (c, w, h) => {
+  c.fillStyle = '#152421'; c.fillRect(0, 0, w, h); c.strokeStyle = '#f0c35a'; c.lineWidth = 6; c.strokeRect(14, 14, w - 28, h - 28);
+  c.fillStyle = '#f0c35a'; c.font = 'italic 700 46px Georgia,serif'; c.textAlign = 'center'; c.fillText("today's menu", w / 2, 74);
+  c.font = '600 27px system-ui,Segoe UI,sans-serif';
+  CH.forEach((ch, i) => { const col = i < 5 ? 0 : 1, y = 132 + (i % 5) * 70, x = 46 + col * 350; c.textAlign = 'left'; c.fillStyle = '#5eead4'; c.fillText(num(i), x, y); c.fillStyle = '#f4efe2'; c.fillText(ch.nav, x + 48, y); c.fillStyle = 'rgba(244,239,226,.55)'; c.font = '500 20px system-ui,sans-serif'; c.fillText(ch.year, x + 48, y + 27); c.font = '600 27px system-ui,Segoe UI,sans-serif'; });
+});
+const menu = act(new THREE.Mesh(new THREE.PlaneGeometry(2.7, 1.8), new THREE.MeshBasicMaterial({ map: menuT })), 'menu');
+menu.position.set(-3.755, 2.5, -0.55); menu.rotation.y = Math.PI / 2; world.add(menu);
+put(world, G.box(0.05, 1.94, 2.84), M(WAL), -3.8, 2.5, -0.55);
+// window wall: one long pane of glass, the real place outside
+put(world, G.box(7.85, 0.6, 0.25), M(TEAL), -0.125, 0.3, -3.325);
+put(world, G.box(7.85, 0.3, 0.25), M(TEAL), -0.125, 3.75, -3.325);
+put(world, G.box(7.85, 0.06, 0.34), M(OAK), -0.125, 0.62, -3.3);
+[-3.7, 3.7].forEach(x => put(world, G.box(0.2, 3.0, 0.25), M(TEAL), x, 2.1, -3.325));
+[-1.2, 1.2].forEach(x => put(world, G.box(0.06, 3.0, 0.08), M(INK), x, 2.1, -3.24));
+const winG = () => { const g = new THREE.PlaneGeometry(7.2, 3.0), uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setY(k, 0.083 + uv.getY(k) * 0.834); return g; };
+const wA = act(new THREE.Mesh(winG(), new THREE.MeshBasicMaterial({ color: 0xffffff })), 'photo'), wB = act(new THREE.Mesh(winG(), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 })), 'photo');
+wA.position.set(0, 2.1, -3.36); wB.position.set(0, 2.1, -3.35); world.add(wA, wB);
+const TEX = PLACES.map((p, i) => { const t = TL.load('img/pl' + i + (small() ? '_t' : '') + '.jpg'); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; });
+// counter, espresso machine, cake stand, barista
+put(world, G.box(1.0, 1.0, 3.0), M(WAL), -2.4, 0.5, -0.9);
+put(world, G.box(1.14, 0.08, 3.14), M(OAK, { roughness: 0.5 }), -2.4, 1.04, -0.9);
+for (let k = 0; k < 6; k++) put(world, G.box(0.02, 0.8, 0.36), M(0x623a22), -1.89, 0.5, -2.15 + k * 0.5);
+const steel = M(0xc5cbd1, { metalness: 0.65, roughness: 0.3 });
+put(world, G.box(0.62, 0.52, 0.66), steel, -2.5, 1.34, -1.9); put(world, G.box(0.66, 0.06, 0.7), M(INK), -2.5, 1.63, -1.9);
+put(world, G.box(0.1, 0.1, 0.4), M(INK), -2.15, 1.38, -1.9); [-0.1, 0.1].forEach(d => put(world, G.cyl(0.035, 0.035, 0.12, 10), M(INK), -2.13, 1.27, -1.9 + d));
+[0, 1, 2].forEach(k => put(world, G.cyl(0.055, 0.045, 0.08, 14), M(0xfaf7f0), -2.62 + k * 0.13, 1.7, -1.9));
+put(world, G.cyl(0.24, 0.24, 0.02, 24), M(0xfaf7f0), -2.4, 1.2, -0.25); put(world, G.cyl(0.04, 0.09, 0.12, 12), M(0xfaf7f0), -2.4, 1.13, -0.25);
+put(world, G.cyl(0.17, 0.17, 0.11, 24), M(0x6b3b1e), -2.4, 1.27, -0.25); put(world, G.cyl(0.172, 0.172, 0.025, 24), M(0xf3e3c8), -2.4, 1.335, -0.25);
+put(world, new THREE.SphereGeometry(0.25, 20, 12, 0, 6.3, 0, 1.57), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, roughness: 0.1 }), -2.4, 1.21, -0.25);
+const till = put(world, G.box(0.04, 0.26, 0.36), M(INK), -2.2, 1.24, 0.3); till.rotation.z = -0.35;
+function person(x, z, shirt, apron, ry) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.add(g);
+  put(g, G.cyl(0.19, 0.22, 0.8, 14), M(0x262b36), 0, 0.4, 0);
+  put(g, G.cyl(0.23, 0.21, 0.62, 14), M(shirt), 0, 1.1, 0);
+  put(g, G.box(0.32, 0.78, 0.03), M(apron), 0, 0.98, 0.21);
+  [-1, 1].forEach(s => { const a = put(g, G.cyl(0.055, 0.05, 0.5, 10), M(shirt), s * 0.27, 1.12, 0.06); a.rotation.x = -0.35; });
+  put(g, G.cyl(0.07, 0.08, 0.1, 10), M(0xc68b63), 0, 1.44, 0);
+  put(g, G.sph(0.2, 18, 14), M(0xc68b63), 0, 1.66, 0);
+  put(g, G.sph(0.212, 18, 14), M(0x1a1210), 0, 1.71, -0.04, [1, 0.88, 1]);
+  return g;
+}
+const barista = act(person(-3.35, -0.75, 0xf4efe2, 0x2f7d55, Math.PI / 2), 'barista');
+ticks.push(t => { barista.position.y = Math.sin(t * 1.6) * 0.012; barista.rotation.y = Math.PI / 2 + Math.sin(t * 0.5) * 0.25; });
+// window bench, table, rug
+put(world, G.box(3.4, 0.46, 0.7), M(WAL), 1.3, 0.23, -2.7); put(world, G.box(3.4, 0.1, 0.72), M(MUS), 1.3, 0.51, -2.7);
+[[2.3, 0.25], [2.75, -0.2]].forEach(([x, r]) => { const p = put(world, G.box(0.42, 0.4, 0.13), M(0x0f766e), x, 0.78, -2.96); p.rotation.x = -0.25; p.rotation.z = r; });
+put(world, G.box(3.3, 0.02, 1.9), M(0x7c2f2a), 1.35, 0.012, -1.45); put(world, G.box(3.0, 0.022, 1.6), M(0xa8443a), 1.35, 0.013, -1.45);
+put(world, G.box(1.8, 0.07, 0.9), M(OAK, { roughness: 0.5 }), 1.45, 0.86, -1.75); put(world, G.cyl(0.055, 0.055, 0.82, 12), M(INK), 1.45, 0.42, -1.75); put(world, G.cyl(0.34, 0.36, 0.04, 24), M(INK), 1.45, 0.03, -1.75);
+function stool(x, z) { put(world, G.cyl(0.22, 0.22, 0.06, 20), M(MUS), x, 0.5, z); put(world, G.cyl(0.035, 0.035, 0.48, 10), M(INK), x, 0.25, z); put(world, G.cyl(0.18, 0.2, 0.03, 20), M(INK), x, 0.02, z); }
+stool(1.75, -0.9);
+put(world, G.cyl(0.5, 0.5, 0.06, 28), M(OAK, { roughness: 0.5 }), -0.9, 0.76, 1.25); put(world, G.cyl(0.05, 0.05, 0.74, 12), M(INK), -0.9, 0.38, 1.25); put(world, G.cyl(0.3, 0.32, 0.04, 24), M(INK), -0.9, 0.03, 1.25);
+stool(-1.65, 1.3); stool(-0.2, 1.55);
+put(world, G.box(0.9, 0.02, 1.2), M(0x1f6f66), 3.3, 0.012, 1.3);
+// plants: the sustainability corner
+function plant(x, z, s = 1, hgt = 0) {
+  const g = new THREE.Group(); g.position.set(x, hgt, z); g.scale.setScalar(s); world.add(g);
+  put(g, G.cyl(0.26, 0.19, 0.42, 18), M(0xc8693c), 0, 0.21, 0); put(g, G.cyl(0.24, 0.24, 0.02, 18), M(0x3a2618), 0, 0.42, 0);
+  const lm = [M(0x2f8f55), M(0x23743f), M(0x46a866)];
+  for (let k = 0; k < 9; k++) { const a = k * 2.4, r = 0.1 + (k % 3) * 0.09, l = put(g, G.sph(1, 10, 8), lm[k % 3], Math.cos(a) * r, 0.75 + (k % 4) * 0.2, Math.sin(a) * r, [0.11, 0.42, 0.2]); l.rotation.set(Math.sin(a) * 0.6, a, Math.cos(a) * 0.6); ticks.push(t => { l.rotation.z = Math.cos(a) * 0.6 + Math.sin(t * 1.1 + k) * 0.04; }); }
+  return g;
+}
+plant(3.4, -2.75, 1.1); plant(-3.3, 1.75, 1); plant(-0.9, 1.25, 0.42, 0.79);
+[-2.4, 0, 2.4].forEach((x, k) => { put(world, G.cyl(0.008, 0.008, 0.3, 6), M(INK), x, 3.45, -3.1); put(world, G.cyl(0.11, 0.08, 0.14, 14), M(0xc8693c), x, 3.26, -3.1);
+  for (let j = 0; j < 6; j++) put(world, G.sph(0.09, 10, 8), M(j % 2 ? 0x2f8f55 : 0x46a866), x + Math.cos(j * 1.05) * 0.12, 3.2 - (j % 3) * 0.13, -3.1 + Math.sin(j * 1.05) * 0.1); });
+// a beam with pendant lamps
+put(world, G.box(7.5, 0.1, 0.12), M(WAL), 0.05, 3.85, -1.75);
+const bulbs = [-2.4, 2.0, 3.1].map(x => { put(world, G.cyl(0.008, 0.008, 0.66, 6), M(INK), x, 3.47, -1.75);
+  const sh = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.24, 24, 1, true), M(0xc9962b, { metalness: 0.5, roughness: 0.35, side: THREE.DoubleSide })); sh.position.set(x, 3.06, -1.75); world.add(sh);
+  return put(world, G.sph(0.075, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff0c2 }), x, 2.97, -1.75); });
+// on her table: laptop, cup, and the postcards she slides across
+const laptop = act(new THREE.Group(), 'laptop'); laptop.position.set(1.3, 0.895, -1.7); laptop.rotation.y = Math.PI / 4; world.add(laptop);
+put(laptop, G.box(0.56, 0.025, 0.38), steel, 0, 0.0125, 0); put(laptop, G.box(0.48, 0.004, 0.2), M(0x2a2f36), 0, 0.027, -0.03);
+const lid = new THREE.Group(); lid.position.set(0, 0.026, -0.19); laptop.add(lid);
+put(lid, G.box(0.56, 0.36, 0.02), steel, 0, 0.18, 0);
+const scrT = canvasTex(512, 320, () => {});
+// the laptop shows her desktop: ten chapters waiting to be opened
+(() => { const { x } = scrT.userData, g = x.createRadialGradient(150, 60, 20, 256, 160, 380); g.addColorStop(0, '#17635b'); g.addColorStop(1, '#061f1d'); x.fillStyle = g; x.fillRect(0, 0, 512, 320);
+  x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(0, 0, 512, 22); ['#ff5f57', '#febc2e', '#28c840'].forEach((c, k) => { x.fillStyle = c; x.beginPath(); x.arc(14 + k * 14, 11, 4, 0, 7); x.fill(); });
+  x.fillStyle = '#fff'; x.font = '700 26px Georgia,serif'; x.fillText('Pick a chapter', 28, 64);
+  const cols = ['#3d8fb5', '#8a5a3c', '#2b5fa8', '#b99a4a', '#7f8c99', '#b0702c', '#6f8fb0', '#2a3560', '#3f6f5a', '#e08a3c'];
+  for (let k = 0; k < 10; k++) { const tx = 28 + (k % 5) * 94, ty = 84 + Math.floor(k / 5) * 88; x.fillStyle = cols[k]; x.fillRect(tx, ty, 82, 70); x.fillStyle = 'rgba(4,20,18,.55)'; x.fillRect(tx, ty + 46, 82, 24); x.fillStyle = '#f0c35a'; x.font = '700 13px system-ui,sans-serif'; x.fillText(num(k), tx + 6, ty + 63); }
+  x.fillStyle = '#f0c35a'; x.fillRect(28, 268, 150, 30); scrT.needsUpdate = true; })();
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.51, 0.31), new THREE.MeshBasicMaterial({ map: scrT })); scr.position.set(0, 0.18, 0.011); lid.add(scr);
+const cup = new THREE.Group(); cup.position.set(-2.0, 1.08, -0.42); world.add(cup); cup.scale.setScalar(0.001);
+put(cup, G.cyl(0.11, 0.09, 0.016, 20), M(0xfaf7f0), 0, 0.008, 0); put(cup, G.cyl(0.07, 0.052, 0.095, 20), M(0xfaf7f0), 0, 0.064, 0); put(cup, G.cyl(0.062, 0.062, 0.004, 20), M(0x5a3319), 0, 0.111, 0);
+{ const h = put(cup, new THREE.TorusGeometry(0.032, 0.009, 8, 14), M(0xfaf7f0), 0.08, 0.064, 0); }
+const steam = [0, 1, 2].map(k => put(cup, G.sph(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false }), 0, 0.15, 0));
+ticks.push(t => steam.forEach((s, k) => { const u = (t * 0.45 + k / 3) % 1; s.position.set(Math.sin(u * 6 + k) * 0.03, 0.13 + u * 0.3, 0); s.scale.setScalar(0.6 + u * 1.4); s.material.opacity = 0.32 * (1 - u); }));
+const cardG = (() => { const g = new THREE.PlaneGeometry(0.46, 0.3), uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setX(k, 0.117 + uv.getX(k) * 0.766); g.rotateX(-Math.PI / 2); return g; })();
+const cards = [];
+function card(i) {
+  if (cards[i]) return cards[i];
+  const g = act(new THREE.Group(), 'photo'); world.add(g);
+  put(g, G.box(0.52, 0.012, 0.36), M(0xfffdf6), 0, 0.006, 0);
+  const ph = new THREE.Mesh(cardG, new THREE.MeshBasicMaterial({ map: TEX[i] })); ph.position.y = 0.0135; g.add(ph);
+  g.userData.k = 1; g.userData.to = new THREE.Vector3(1.0 + ((i * 37) % 10) * 0.012, 0.9, -1.52 + ((i * 53) % 10) * 0.012); g.userData.ry = ((i * 29) % 11 - 5) * 0.07;
+  return cards[i] = g;
+}
+let cardTop = 0;
+function flyCard(i) { const g = card(i); g.userData.k = 0; g.userData.h = 0.9 + (++cardTop) * 0.014; g.visible = true; }
+
+const guide = new THREE.Group(); scene.add(guide);
+const rig = {};
+(() => {
+  const Sm = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.7, metalness: 0 }, o));
+  const skin = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xf3b792).convertSRGBToLinear() }), hair = Sm(0x0d0908, { roughness: 0.3, metalness: 0.22 }), blazer = Sm(0xf3ecde, { roughness: 0.85 }), lapel = Sm(0xdcd2bf, { roughness: 0.85 }),
+    topM = Sm(0x111114), trouser = Sm(0x1a1c22, { roughness: 0.85 }), shoe = Sm(0x0c0c0e, { roughness: 0.3 }), rose = Sm(0xd8a58c, { metalness: 0.7, roughness: 0.3 }), silver = Sm(0xdfe3e8, { metalness: 0.8, roughness: 0.25 });
+  const sp = (r, w = 20, h = 16) => new THREE.SphereGeometry(r, w, h), cy = (a, b, h, sg = 16) => new THREE.CylinderGeometry(a, b, h, sg);
+  const body = new THREE.Group(); guide.add(body); rig.body = body;
+  // legs: hip and knee joints
+  rig.legs = [-1, 1].map(sd => { const hip = new THREE.Group(); hip.position.set(sd * 0.1, 0.66, 0); body.add(hip);
+    put(hip, cy(0.082, 0.068, 0.34), trouser, 0, -0.16, 0);
+    const knee = new THREE.Group(); knee.position.y = -0.32; hip.add(knee);
+    put(knee, sp(0.068, 12, 10), trouser, 0, 0, 0);
+    put(knee, cy(0.066, 0.05, 0.3), trouser, 0, -0.15, 0);
+    put(knee, sp(0.07, 12, 8), shoe, 0, -0.31, 0.05, [0.95, 0.55, 1.85]);
+    return { hip, knee }; });
+  // cream blazer over a black top
+  const prof = [[0.001, 0.58], [0.205, 0.58], [0.222, 0.68], [0.2, 0.84], [0.182, 0.97], [0.205, 1.09], [0.198, 1.17], [0.11, 1.225], [0.001, 1.235]].map(([r, y]) => new THREE.Vector2(r, y));
+  put(body, new THREE.LatheGeometry(prof, 28), blazer, 0, 0, 0, [1, 1, 0.8]);
+  const vt = put(body, new THREE.CircleGeometry(0.12, 3), topM, 0, 1.115, 0.163); vt.rotation.z = -Math.PI / 2; vt.scale.set(1.2, 0.62, 1);
+  [-1, 1].forEach(sd => { const lp = put(body, G.box(0.05, 0.3, 0.02), lapel, sd * 0.062, 1.08, 0.168); lp.rotation.z = sd * 0.36; lp.rotation.x = -0.1;
+    put(body, sp(0.085, 14, 10), blazer, sd * 0.2, 1.165, 0, [1, 0.6, 0.9]); });
+  put(body, sp(0.016, 8, 6), lapel, 0, 0.9, 0.156); put(body, G.box(0.006, 0.3, 0.006), lapel, 0, 0.82, 0.16);
+  // lapel pins: India flag and the SDG wheel
+  [[0xff9933, 0.024], [0xffffff, 0], [0x138808, -0.024]].forEach(([c, dy]) => put(body, G.box(0.075, 0.024, 0.012), new THREE.MeshBasicMaterial({ color: c }), 0.105, 1.055 + dy, 0.165));
+  [0xe5243b, 0xfcc30b, 0x4c9f38, 0x26bde2, 0xfd6925, 0x0a97d9, 0xdd1367, 0x56c02b].forEach((c, k) => { const an = k / 8 * Math.PI * 2; put(body, sp(0.011, 6, 5), new THREE.MeshBasicMaterial({ color: c }), 0.105 + Math.cos(an) * 0.03, 0.965 + Math.sin(an) * 0.03, 0.166); });
+  // arms: shoulder and elbow joints, bracelets
+  rig.arms = [-1, 1].map(sd => { const sh = new THREE.Group(); sh.position.set(sd * 0.232, 1.15, 0); body.add(sh);
+    put(sh, cy(0.062, 0.054, 0.27), blazer, 0, -0.13, 0);
+    const el = new THREE.Group(); el.position.y = -0.265; sh.add(el);
+    put(el, sp(0.054, 12, 10), blazer, 0, 0, 0);
+    put(el, cy(0.052, 0.046, 0.24), blazer, 0, -0.12, 0);
+    put(el, sp(0.046, 12, 10), skin, 0, -0.275, 0, [0.85, 1.3, 0.6]);
+    [0x0f766e, 0xd8a58c].forEach((c, k) => put(el, new THREE.TorusGeometry(0.046, 0.008, 6, 16), Sm(c, { metalness: 0.5, roughness: 0.4 }), 0, -0.225 - k * 0.018, 0).rotation.x = Math.PI / 2);
+    return { sh, el, sd }; });
+  // neck and necklaces
+  put(body, cy(0.06, 0.066, 0.12), skin, 0, 1.27, 0);
+  put(body, new THREE.TorusGeometry(0.066, 0.007, 6, 20), silver, 0, 1.27, 0).rotation.x = Math.PI / 2;
+  put(body, new THREE.TorusGeometry(0.1, 0.005, 6, 24), silver, 0, 1.2, 0.045).rotation.x = 1.15;
+  // head: her caricature face on a caricature-sized head
+  const head = new THREE.Group(); head.position.set(0, 1.68, 0); body.add(head); rig.head = head;
+  put(head, sp(0.42, 28, 22), skin, 0, 0, 0, [1, 1, 0.95]);
+  // face: drawn in the style of her caricature. Big warm eyes, defined brows, a soft confident smile
+  const fc = document.createElement('canvas'); fc.width = fc.height = 512; const c = fc.getContext('2d');
+  c.fillStyle = '#f3b792'; c.fillRect(0, 0, 512, 512);
+  [148, 364].forEach(x => { const g = c.createRadialGradient(x, 322, 4, x, 322, 60); g.addColorStop(0, 'rgba(238,118,118,.42)'); g.addColorStop(1, 'rgba(238,118,118,0)'); c.fillStyle = g; c.fillRect(x - 62, 260, 124, 124); });
+  c.lineCap = 'round';
+  [178, 334].forEach((x, k) => { const sd = k ? 1 : -1;
+    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x, 254, 43, 47, 0, 0, 7); c.fill();
+    const ig = c.createRadialGradient(x, 252, 3, x, 258, 34); ig.addColorStop(0, '#9a653c'); ig.addColorStop(1, '#40261a'); c.fillStyle = ig; c.beginPath(); c.arc(x, 259, 32, 0, 7); c.fill();
+    c.fillStyle = '#140b07'; c.beginPath(); c.arc(x, 259, 16, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 11, 246, 10, 0, 7); c.fill(); c.beginPath(); c.arc(x + 12, 270, 4.5, 0, 7); c.fill();
+    c.strokeStyle = '#1e130e'; c.lineWidth = 8; c.beginPath(); c.ellipse(x, 254, 45, 49, 0, Math.PI * 1.07, Math.PI * 1.93); c.stroke();
+    c.lineWidth = 5; c.beginPath(); c.moveTo(x + sd * 43, 240); c.lineTo(x + sd * 57, 227); c.stroke();
+    c.strokeStyle = 'rgba(120,70,50,.3)'; c.lineWidth = 3; c.beginPath(); c.ellipse(x, 254, 43, 47, 0, Math.PI * 0.22, Math.PI * 0.78); c.stroke();
+    c.strokeStyle = '#2a1a13'; c.lineWidth = 12; c.beginPath(); c.moveTo(x - sd * 44, 190); c.quadraticCurveTo(x + sd * 6, 166, x + sd * 52, 184); c.stroke(); });
+  c.strokeStyle = 'rgba(176,100,74,.6)'; c.lineWidth = 4; c.beginPath(); c.arc(256, 322, 10, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+  c.fillStyle = 'rgba(216,112,122,.9)'; c.beginPath(); c.moveTo(220, 376); c.quadraticCurveTo(256, 412, 292, 376); c.quadraticCurveTo(256, 392, 220, 376); c.fill();
+  c.strokeStyle = '#a8444f'; c.lineWidth = 6; c.beginPath(); c.moveTo(210, 370); c.quadraticCurveTo(256, 398, 302, 370); c.stroke();
+  c.lineWidth = 3; c.strokeStyle = 'rgba(168,68,79,.6)'; [[204, 366, 1], [308, 366, -1]].forEach(([x, y, d]) => { c.beginPath(); c.moveTo(x, y - 6); c.quadraticCurveTo(x - d * 5, y, x, y + 5); c.stroke(); });
+  c.globalCompositeOperation = 'destination-in';
+  { const g = c.createRadialGradient(256, 268, 188, 256, 268, 250); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 512, 512); }
+  const ftx = new THREE.CanvasTexture(fc); ftx.encoding = THREE.sRGBEncoding;
+  const fg = new THREE.PlaneGeometry(0.93, 0.93, 18, 18), fp = fg.attributes.position;
+  for (let k = 0; k < fp.count; k++) { const x = fp.getX(k), y = fp.getY(k); fp.setZ(k, Math.sqrt(Math.max(0.012, 0.1823 - x * x - y * y)) * 0.95); }
+  const faceM = new THREE.MeshBasicMaterial({ map: ftx, transparent: true, depthWrite: false });
+  put(head, fg, faceM, 0, -0.035, 0);
+  guide.userData.tint = [skin, faceM];
+  // hair: a smooth shell, a side-parted fringe, slim locks framing the face, and a long curtain down the back
+  put(head, sp(0.462, 36, 26), hair, 0, 0.035, -0.07);
+  const b1 = put(head, sp(1, 22, 16), hair, -0.15, 0.335, 0.235, [0.34, 0.1, 0.17]); b1.rotation.set(0.5, 0, 0.5);
+  const b2 = put(head, sp(1, 22, 16), hair, 0.21, 0.325, 0.225, [0.24, 0.085, 0.16]); b2.rotation.set(0.5, 0, -0.62);
+  [-1, 1].forEach(sd => {
+    put(head, sp(1, 18, 14), hair, sd * 0.405, 0.05, 0.09, [0.085, 0.27, 0.17]);
+    const l1 = put(head, sp(1, 18, 14), hair, sd * 0.375, -0.44, 0.08, [0.085, 0.38, 0.11]); l1.rotation.z = -sd * 0.05;
+    const l2 = put(head, sp(1, 18, 14), hair, sd * 0.3, -0.52, 0.16, [0.065, 0.27, 0.075]); l2.rotation.z = sd * 0.06;
+    put(head, new THREE.TorusGeometry(0.1, 0.012, 8, 28), rose, sd * 0.475, -0.25, 0.1); });
+  rig.hair = new THREE.Group(); rig.hair.position.set(0, 0, -0.2); head.add(rig.hair);
+  put(rig.hair, sp(1, 24, 18), hair, 0, -0.36, -0.02, [0.45, 0.56, 0.19]);
+  for (let k = 0; k < 7; k++) put(rig.hair, sp(0.095, 12, 10), hair, -0.3 + k * 0.1, -0.86 - (k % 2) * 0.04, -0.02);
+})();
+// walk cycle: ph = stride phase, amp = 0 (standing) to 1 (running). Standing still she greets you: gesture 0 waves hi, 1 opens an arm towards the stop, 2 is a namaste
+let gesture = 0;
+function walk(ph, amp, t) {
+  const sn = Math.sin(ph), cs = Math.cos(ph), idle = 1 - Math.min(1, amp * 2.2), A = 0.35 + 0.5 * amp, g = gesture;
+  rig.legs.forEach((l, k) => { const sg = k ? 1 : -1; l.hip.rotation.x = -sg * sn * A * Math.min(1, amp * 3); l.knee.rotation.x = Math.max(0, sg * cs) * (0.7 + 0.7 * amp) * Math.min(1, amp * 3); });
+  rig.arms.forEach((a, k) => { const sg = k ? 1 : -1;
+    let ix = -0.62, iz = -a.sd * 0.42, ie = -1.85, iw = 0;
+    if (g === 0) { if (k) { ix = 0; iz = a.sd * 2.3; ie = -0.2; iw = a.sd * 0.25 + Math.sin(t * 7) * 0.5; } else { ix = 0.04; iz = a.sd * 0.1; ie = -0.2; } }
+    else if (g === 1) { if (!k) { ix = -0.3; iz = a.sd * 1.2 + Math.sin(t * 1.6) * 0.06; ie = -0.35; } else { ix = 0.04; iz = a.sd * 0.1; ie = -0.2; } }
+    a.sh.rotation.x = (sg * sn * (0.3 + 0.5 * amp)) * (1 - idle) + ix * idle;
+    a.sh.rotation.z = -a.sd * 0.1 * (1 - idle) + iz * idle;
+    a.el.rotation.x = -(0.3 + 0.9 * amp) * (1 - idle) + ie * idle;
+    a.el.rotation.z = iw * idle; });
+  rig.body.position.y = Math.abs(cs) * 0.05 * Math.min(1, amp * 3) + Math.sin(t * 2) * 0.006;
+  rig.body.rotation.x = 0.2 * amp;
+  rig.head.rotation.x = -0.12 * amp + Math.sin(t * 1.3) * 0.02 * idle; rig.head.rotation.z = (Math.sin(t * 0.9) * 0.03 + (g === 0 ? 0.07 : 0)) * idle;
+  rig.hair.rotation.x = 0.3 * amp + Math.sin(t * 2.2) * 0.03;
+}
+world.add(guide); guide.scale.setScalar(1); act(guide, 'guide');
+
+/* ============ THE OPENING SCENE ============ */
+let started = false, sq = 0, ampS = 0, gPhase = 0, sitK = 0, wfade = 1, mx = 0, said = 0, cupState = 0, zoomK = 0, pl = -1, plT = 0;
+let wantIn = false, fadeDone = false, runReady = false, inside = false, insideAt = 0, deskOn = false, deskAt = 0;
+const P_A = new THREE.Vector3(3.3, 0, 1.3), P_B = new THREE.Vector3(-1.4, 0, -0.65), P_S0 = new THREE.Vector3(0.1, 0, -1.8), P_S1 = new THREE.Vector3(0.1, 0, -2.6);
+// walk in → counter (order, pick up the cup) → window seat → cup down → laptop open → into the screen
+const SEQ = [[0, P_A], [3, P_B], [5.8, P_B], [8.0, P_S0], [8.5, P_S0], [9.3, P_S1]], T_DOWN = 10.0, T_LID = 10.5, T_ZOOM = 11.7, T_IN = 13.1;
+function seqPos(s, out) { if (s <= 0) return out.copy(P_A); for (let k = 1; k < SEQ.length; k++) if (s < SEQ[k][0]) { const a = SEQ[k - 1], b = SEQ[k]; return out.copy(a[1]).lerp(b[1], sst((s - a[0]) / (b[0] - a[0]))); } return out.copy(P_S1); }
+guide.position.copy(P_A); guide.rotation.y = Math.PI / 4;
+// her left arm: reach for the cup, carry it, set it down, gesture at the laptop  [time, shoulder x, shoulder z, elbow x]
+const AK = [[5.1, -1.15, 0.1, -0.35], [5.7, -0.35, 0.12, -1.25], [9.4, -0.35, 0.12, -1.25], [10.0, -0.75, 0.85, -0.45], [10.5, -0.75, 0.85, -0.45], [11.1, -0.95, 0.5, -0.5]], ap = [0, 0, 0, 0];
+function armPose(s, o) { let a = AK[0], b = AK[0]; for (let k = 1; k < AK.length; k++) if (s >= AK[k - 1][0]) { a = AK[k - 1]; b = AK[k]; } const e = sst((s - a[0]) / Math.max(0.001, b[0] - a[0])); for (let j = 1; j < 4; j++) o[j] = lerp(a[j], b[j], e); }
+const HOLD = new THREE.Vector3(0, -0.3, 0.07), TABLE = new THREE.Vector3(0.78, 0.895, -2.05), QI = new THREE.Quaternion();
+
+const bubble = $('#bubble'), stepEl = $('#step'); let bubT = 0, bubAt = null; const bv = new THREE.Vector3();
+function say(at, text, secs = 2.4) { bubAt = at; bubT = secs; bubble.textContent = text; bubble.classList.add('show'); }
+const atGuide = v => { rig.head.getWorldPosition(v); v.y += 0.52; }, atBarista = v => { barista.getWorldPosition(v); v.y += 2.05; };
+const STEPS = [[0, 'Walking in…'], [3, 'Ordering a filter coffee'], [5.8, 'Finding the window seat'], [9.3, 'Coffee down, laptop open'], [T_ZOOM, 'Have a look at my laptop…']]; let stepI = -1;
+const placeEl = $('#place');
+function setPlace(i) { const first = pl < 0; pl = i;
+  placeEl.classList.add('swap'); setTimeout(() => { $('#plname').textContent = PLACES[i][0]; $('#plsub').textContent = PLACES[i][1]; placeEl.classList.remove('swap'); }, first ? 0 : 260);
+  if (first) { wA.material.map = TEX[i]; wA.material.needsUpdate = true; } else { wA.material.map = wB.material.map || wA.material.map; wA.material.needsUpdate = true; wB.material.map = TEX[i]; wB.material.needsUpdate = true; wfade = 0; } }
+function begin() { if (started) return; started = true; document.body.classList.add('started'); $('#intro').classList.add('gone'); }
+$('#begin').onclick = begin;
+addEventListener('keydown', e => { if (!started && (e.key === 'Enter' || e.key === ' ')) begin(); });
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; });
+
+// the journey itself runs in a frame that is revealed once the camera is inside the laptop screen
+const run = $('#run'), fade = $('#fade');
+function tryEnter() { if (!wantIn || !fadeDone || !runReady || inside) return; inside = true; insideAt = performance.now() + 1600; run.classList.add('on'); run.removeAttribute('tabindex');
+  setTimeout(() => { fade.classList.remove('on'); try { run.contentWindow.focus(); } catch (e) {} }, 300); }
+function goInside(c = 0) { if (wantIn) return; wantIn = true; if (!started) begin(); fade.classList.add('on');
+  run.addEventListener('load', () => { runReady = true; tryEnter(); }, { once: true }); run.src = 'runner.html?in=1&c=' + c;
+  setTimeout(() => { fadeDone = true; desk.classList.remove('on'); tryEnter(); }, 750); setTimeout(() => { if (!inside) location.href = 'runner.html?in=1&c=' + c; }, 10000); }
+$('#skip').onclick = () => goInside(0);
+// her desktop: ten chapter tiles you can open
+const desk = $('#desk');
+function showDesk() { if (deskOn) return; deskOn = true; deskAt = performance.now() + 1300; desk.classList.add('on'); bubble.classList.remove('show'); [stepEl, placeEl, $('#skip')].forEach(e => e.style.display = 'none'); }
+CH.forEach((c, i) => { const b = document.createElement('button'); b.className = 'tile'; b.style.animationDelay = (i * 55) + 'ms'; b.setAttribute('aria-label', 'Open chapter ' + (i + 1) + ': ' + c.nav);
+  b.innerHTML = `<img src="img/pl${i}_t.jpg" alt=""><span><small>${num(i)} · ${c.year}</small>${c.nav}</span>`; b.onclick = () => goInside(i); $('#tiles').appendChild(b); });
+$('#start').onclick = () => goInside(0);
+
+/* fit the room into the window; the zoom narrows the same frame onto the laptop screen */
+const corners = []; for (const x of [-4.1, 3.9]) for (const y of [-0.75, 3.95]) for (const z of [-3.5, 2.3]) corners.push(new THREE.Vector3(x, y, z));
+const cvv = new THREE.Vector3(), base = { u: 1, fx: 0, fy: 0 };
+function resize() {
+  const W = innerWidth, H = innerHeight; renderer.setSize(W, H, false);
+  const r = small() ? { x: 0, y: 96, w: W, h: H - 170 } : { x: 0, y: 60, w: W, h: H - 110 };
+  let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+  corners.forEach(p => { cvv.copy(p).applyMatrix4(camera.matrixWorldInverse); a = Math.min(a, cvv.x); b = Math.max(b, cvv.x); c = Math.min(c, cvv.y); d = Math.max(d, cvv.y); });
+  base.u = Math.max((b - a) / r.w, (d - c) / r.h) * 1.03; base.fx = (a + b) / 2 - (r.x + r.w / 2 - W / 2) * base.u; base.fy = (c + d) / 2 + (r.y + r.h / 2 - H / 2) * base.u;
+  applyCam();
+}
+function applyCam() {
+  const W = innerWidth, H = innerHeight; let u = base.u, cx = base.fx, cy = base.fy;
+  if (zoomK > 0) { scr.getWorldPosition(cvv).applyMatrix4(camera.matrixWorldInverse); const uz = Math.min(0.5 / W, 0.3 / H) * 0.85, e = zoomK; u = base.u * Math.pow(uz / base.u, e); const k = (u / base.u) * (1 - e); cx = cvv.x + (base.fx - cvv.x) * k; cy = cvv.y + (base.fy - cvv.y) * k; }
+  camera.left = cx - W * u / 2; camera.right = cx + W * u / 2; camera.top = cy + H * u / 2; camera.bottom = cy - H * u / 2; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+let last = performance.now() / 1000; const gp = new THREE.Vector3();
+function frame() {
+  if ((inside && performance.now() > insideAt) || (deskOn && !wantIn && performance.now() > deskAt)) return;      // the café stops drawing once you are in the journey
+  requestAnimationFrame(frame);
+  const now = performance.now() / 1000, dt = Math.min(0.1, now - last), t = now; last = now;
+  ticks.forEach(f => f(t));
+  if (started) sq += dt;
+  seqPos(sq, gp); guide.position.x = gp.x; guide.position.z = gp.z;
+  const moving = started && (sq < 3 || (sq > 5.8 && sq < 8));
+  const face = !started ? Math.PI / 4 : sq < 3 ? Math.atan2(P_B.x - P_A.x, P_B.z - P_A.z) : sq < 5.8 ? -Math.PI / 2 : sq < 8 ? Math.atan2(P_S0.x - P_B.x, P_S0.z - P_B.z) : 0.3;
+  let da = face - guide.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); guide.rotation.y += da * Math.min(1, dt * 6);
+  ampS += ((moving ? 0.42 : 0) - ampS) * Math.min(1, dt * 6); gPhase += dt * 8.5 * (ampS / 0.42);
+  sitK = sst((sq - 8.5) / 0.8);
+  if (said === 0 && sq > 3.2) { said = 1; say(atGuide, 'One filter coffee, please.', 1.9); }
+  if (said === 1 && sq > 5.2) { said = 2; say(atBarista, 'Enjoy!', 1.4); }
+  if (said === 2 && sq > 10.6) { said = 3; say(atGuide, "Come, I'll show you my journey.", 2.4); }
+  while (started && stepI + 1 < STEPS.length && sq >= STEPS[stepI + 1][0]) stepEl.textContent = STEPS[++stepI][1];
+  walk(gPhase, ampS, t);
+  const s = sitK, still = 1 - Math.min(1, ampS / 0.42), wL = sst((sq - 4.5) / 0.6), Lh = rig.arms[1], Rh = rig.arms[0];
+  rig.legs.forEach(l => { l.hip.rotation.x = lerp(l.hip.rotation.x, -1.5, s); l.knee.rotation.x = lerp(l.knee.rotation.x, 1.5, s); });
+  armPose(sq, ap);
+  Lh.el.rotation.z = lerp(Lh.el.rotation.z, 0, wL); Lh.sh.rotation.x = lerp(Lh.sh.rotation.x, ap[1], wL); Lh.sh.rotation.z = lerp(Lh.sh.rotation.z, ap[2], wL); Lh.el.rotation.x = lerp(Lh.el.rotation.x, ap[3] + (sq > 11 ? Math.sin(t * 1.4) * 0.05 : 0), wL);
+  const wR = wL * still * (1 - s);      // right arm: relaxed while she stands, in her lap once seated
+  Rh.sh.rotation.x = lerp(lerp(Rh.sh.rotation.x, 0.04, wR), -0.55, s); Rh.sh.rotation.z = lerp(lerp(Rh.sh.rotation.z, -0.08, wR), -0.15, s); Rh.el.rotation.x = lerp(lerp(Rh.el.rotation.x, -0.15, wR), -1.0, s);
+  rig.body.position.y = lerp(rig.body.position.y, -0.02, s); rig.head.rotation.y = 0.4 * s;
+  // the cup: appears on the counter, travels in her hand, lands on the table
+  if (cupState === 0) { cup.scale.setScalar(Math.max(0.001, sst((sq - 4.0) / 0.4))); if (sq >= 5.15) { cup.scale.setScalar(1); Lh.el.attach(cup); cupState = 1; } }
+  else if (cupState === 1) { cup.position.lerp(HOLD, Math.min(1, dt * 10)); cup.quaternion.copy(Lh.sh.quaternion).multiply(Lh.el.quaternion).invert(); if (sq >= T_DOWN) { world.attach(cup); cupState = 2; } }
+  else { cup.position.lerp(TABLE, Math.min(1, dt * 7)); cup.quaternion.slerp(QI, Math.min(1, dt * 7)); }
+  lid.rotation.x = lerp(Math.PI / 2, -0.28, sst((sq - T_LID) / 0.8));
+  // the view outside drifts through the places on her journey
+  if (pl < 0) setPlace(0); if (started) { plT += dt; if (plT > 2.7) { plT = 0; setPlace((pl + 1) % PLACES.length); } }
+  if (wfade < 1) { wfade = Math.min(1, wfade + dt / 0.8); wB.material.opacity = sst(wfade); }
+  // into the laptop
+  const z = sst((sq - T_ZOOM) / 2.0); if (z !== zoomK) { zoomK = z; applyCam(); }
+  if (sq > T_ZOOM + 1.5) showDesk();
+  world.rotation.y += ((small() ? 0 : mx * 0.045) * (1 - zoomK) - world.rotation.y) * Math.min(1, dt * 3);
+  if (bubT > 0) { bubT -= dt; if (bubT <= 0 || zoomK > 0.15) bubble.classList.remove('show'); bubAt(bv); bv.project(camera); bubble.style.transform = `translate(${(bv.x + 1) / 2 * innerWidth}px,${(1 - bv.y) / 2 * innerHeight}px) translate(-50%,-100%) translateY(-8px)`; }
+  renderer.render(scene, camera);
+}
+lamp.intensity = 0.3;
+if (location.hash === '#desk') { $('#intro').style.display = 'none'; begin(); sq = T_ZOOM + 2.2; }      // coming back from the journey: straight to the laptop
+frame();
+</script>
+</body>
+</html>

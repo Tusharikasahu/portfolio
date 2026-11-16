@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tusharika Sahu | Product & Founder's Office</title>
+<meta name="description" content="Tusharika Sahu: Product & Founder's Office operator, 0→1 for early-stage startups, sustainability founder. Bengaluru, India.">
+<meta property="og:title" content="Tusharika Sahu | Product & Founder's Office">
+<meta property="og:description" content="I turn messy problems into shipped products, signed partnerships and programs that run on time.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23fff' text-anchor='middle'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fbfaf6; --surface:#ffffff; --tint:#eef6f3; --ink:#17231f; --muted:#56655f;
+  --line:#e2e8e3; --accent:#0f766e; --accent-dark:#0b5a54; --accent-soft:#d6ece7;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --radius:14px; --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans)}
+a{color:var(--accent-dark);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin-bottom:28px}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+ul{margin:0;padding-left:1.15em}
+li{margin-bottom:.5em}
+li::marker{color:var(--accent)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+section{padding:72px 0;scroll-margin-top:64px}
+section.alt{background:var(--tint)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:rgba(251,250,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav nav a:hover{color:var(--accent-dark)}
+
+/* hero */
+.hero{padding:84px 0 76px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4rem);letter-spacing:-.015em;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{font-size:clamp(1.08rem,1.8vw,1.28rem);color:var(--muted);max-width:36em;margin-bottom:14px}
+.loc{font-size:.95rem;color:var(--muted);margin-bottom:30px}
+.loc::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.96rem;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent-dark);background:transparent;transition:background .15s,color .15s}
+.btn:hover{background:var(--accent-soft);color:var(--accent-dark)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark);color:#fff}
+.photo{width:200px;height:200px;border-radius:50%;background:var(--accent-soft);border:4px solid #fff;box-shadow:0 10px 30px rgba(10,30,26,.18);display:grid;place-items:center;text-align:center;color:var(--accent-dark);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo span{font-family:var(--serif);font-size:3rem;line-height:1}
+.photo small{display:block;font:500 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-top:6px;opacity:.75}
+
+/* about */
+.about p{font-size:1.12rem;max-width:44em}
+
+/* experience */
+.job{display:grid;grid-template-columns:210px 1fr;gap:32px;padding:30px 0;border-top:1px solid var(--line)}
+.job:last-child{padding-bottom:0}
+.job .when{color:var(--muted);font-size:.93rem}
+.job .when strong{display:block;color:var(--ink);font-weight:600}
+.job .org{color:var(--accent-dark);font-weight:600;margin:4px 0 6px}
+.job .note{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.job ul{margin-top:12px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-dark);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.card .role{color:var(--muted);font-size:.92rem;margin:6px 0 14px}
+.card ul{font-size:.97rem;margin-bottom:20px}
+.card .foot{margin-top:auto}
+.card .btn{padding:9px 16px;font-size:.9rem}
+.nolink{font-size:.88rem;color:var(--muted);font-style:italic}
+
+/* timeline */
+.timeline{list-style:none;padding:0;margin:0;border-left:2px solid var(--accent-soft)}
+.timeline li{position:relative;padding:0 0 26px 28px;margin:0}
+.timeline li::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .yr{font-weight:700;color:var(--accent-dark);font-size:.86rem;letter-spacing:.06em}
+.timeline strong{font-family:var(--serif);font-size:1.12rem;font-weight:600;display:block}
+.timeline span{color:var(--muted);font-size:.96rem}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}
+.pubs{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.pubs h3{margin-bottom:14px}
+.pubs ul{font-size:.97rem}
+
+/* mentoring */
+blockquote{margin:0 0 36px;padding:8px 0 8px 28px;border-left:4px solid var(--accent)}
+blockquote p{font-family:var(--serif);font-size:clamp(1.35rem,2.8vw,1.9rem);line-height:1.35;margin-bottom:14px}
+blockquote cite{font-style:normal;color:var(--muted);font-size:.95rem}
+.mentor{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mentor .card h3{font-size:1.1rem;margin-bottom:8px}
+.mentor .card p{font-size:.97rem;margin:0;color:var(--muted)}
+.mentor .card p b{color:var(--ink)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
+.skills h3{font-size:1.05rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.edu .card p{margin:6px 0 0;color:var(--muted);font-size:.97rem}
+
+/* contact */
+.contact{background:var(--accent-dark);color:#fff;text-align:center}
+.contact .eyebrow{color:#a7dcd3}
+.contact h2{color:#fff;margin-bottom:14px}
+.contact p{color:#d5ebe7;max-width:34em;margin:0 auto 28px}
+.contact .btns{justify-content:center}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.contact .btn.primary{background:#fff;color:var(--accent-dark)}
+.contact .btn.primary:hover{background:var(--accent-soft);color:var(--accent-dark)}
+footer{background:#083f3b;color:#b9d9d3;text-align:center;font-size:.88rem;padding:20px 24px}
+
+@media (max-width:860px){
+  section{padding:54px 0}
+  .hero{padding:48px 0 52px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .photo{width:120px;height:120px;order:-1}
+  .photo span{font-size:2rem}
+  .photo small{display:none}
+  .job{grid-template-columns:1fr;gap:8px}
+  .cards,.mentor,.edu,.skills,.two{grid-template-columns:1fr}
+  .two{gap:32px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header.nav{display:none}section{padding:24px 0}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Tusharika Sahu</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#mentoring">Mentoring</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Tusharika Sahu</p>
+      <h1>Product &amp; Founder's Office operator. <em>0→1</em> for early-stage startups. Sustainability founder.</h1>
+      <p class="sub">I turn messy problems into shipped products, signed partnerships and programs that run on time.</p>
+      <p class="loc">Bengaluru, India · open to Bengaluru or remote</p>
+      <div class="btns">
+        <a class="btn primary" href="journey.html">Take the 3D journey →</a>
+        <a class="btn" href="#projects">View my work</a>
+        <!-- Put your resume PDF next to this file, named resume.pdf -->
+        <a class="btn" href="resume.pdf" download>Download resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/sahutusharika" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="photo"><img src="img/portrait.jpg" alt="Tusharika Sahu"></div>
+  </div>
+</section>
+
+<section id="about" class="alt about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>Close to the ground, AI-first</h2>
+    <p>I'm a product and founder's-office operator with 2.8 years across startups, government and sustainability. I've built carrier integrations and B2B partnerships in a logistics startup. I ran selection for Karnataka's flagship startup program. I founded Bio-D, a rice-straw biodegradable packaging venture that became a Samsung Solve for Tomorrow National Finalist.</p>
+    <p>I work AI-first (Claude, MCP, SQL, Python, Apps Script) and like being close to the ground: talking to users, partners and founders. I hold an MCA from CMR University.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Where I've worked</h2>
+
+    <article class="job">
+      <div class="when"><strong>May 2026 – Oct 2026</strong>Bengaluru</div>
+      <div>
+        <h3>Lead – Product Strategy, Growth &amp; Operations, Founder's Office</h3>
+        <p class="org">Keystone Commerce Pvt. Ltd.</p>
+        <p class="note">Keystone is a gig-workforce logistics and supply platform.</p>
+        <ul>
+          <li>Led the logistics carrier API integrations with Shadowfax and DTDC, from sandbox to production, working with engineering on workflows, UAT and go-live.</li>
+          <li>Owned pre-sales and B2B partnerships with 6 mobility, logistics and fintech players: Namma Yatri, Pronto, Zypp, Razorpay, Juspay and Cashfree.</li>
+          <li>Built AI-first internal tools (Claude, MCP, SQL, Python, Apps Script) for courier-rate comparison, attendance, finance reporting and expense tracking. They replaced manual spreadsheets.</li>
+          <li>Ran founder's-office operations: vendor compliance, insurance procurement and payroll data. Built pitch decks and a 200+ firm investor database for fundraising.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><strong>Aug 2025 – May 2026</strong>Bengaluru</div>
+      <div>
+        <h3>Technical Executive</h3>
+        <p class="org">KITS, Dept. of Electronics, IT &amp; BT, Government of Karnataka</p>
+        <ul>
+          <li>Core team for Elevate, Karnataka's flagship startup program. Designed the program and screened applicants down to a Top 100 cohort.</li>
+          <li>Delivered the Top 100 showcase at Bengaluru Tech Summit 2025 (Future Makers Conclave), and shaped the design of Elevate Next 2026.</li>
+          <li>Product-owned two government web platforms, the IT/BT Department and the Startup Cell, from design to delivery. This included integrating the Karnataka State Data Centre back end.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><strong>Mar 2024 – Jul 2025</strong>Bengaluru</div>
+      <div>
+        <h3>Project Lead</h3>
+        <p class="org">The Future Founders Co.</p>
+        <ul>
+          <li>Scaled The India Sustainability Startathon and Future Talks Internship to 500+ students, with weekly workshops for 150+ global participants.</li>
+          <li>Led cross-functional teams across development, outreach and operations, and shipped every cycle on schedule.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h2>Things I've built</h2>
+    <div class="cards">
+
+      <article class="card">
+        <div class="tags"><span class="tag">Climate</span><span class="tag">0→1</span><span class="tag">Founder</span></div>
+        <h3>Bio-D: rice-straw biodegradable packaging</h3>
+        <p class="role">Founder · 2023–2024</p>
+        <ul>
+          <li>Turned crop stubble that is usually burned into a nanocellulose packaging film, as a plastic alternative (SDG 12).</li>
+          <li>Did the customer discovery, value-chain mapping, market sizing, B2B model and go-to-market plan.</li>
+          <li>National Finalist at Samsung Solve for Tomorrow 2024, and 5th place at the ASEAN–China–India Sustainability Startathon in Singapore (2023).</li>
+        </ul>
+        <div class="foot"><a class="btn" href="#achievements">See recognition ↓</a></div>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag">Incubation</span><span class="tag">Product</span><span class="tag">Live</span></div>
+        <h3>Venture Progress &amp; Readiness Tracker</h3>
+        <p class="role">Nov 2026</p>
+        <ul>
+          <li>A working incubator tool with evidence-based milestone tracking.</li>
+          <li>A self-updating staff action queue.</li>
+          <li>A reconciled revenue ledger.</li>
+        </ul>
+        <div class="foot"><a class="btn primary" href="https://tusharikasahu.github.io/ils-venture-progress/" target="_blank" rel="noopener">Open live tool ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag">AI-first</span><span class="tag">Ops</span><span class="tag">Automation</span></div>
+        <h3>AI-first ops tooling at Keystone</h3>
+        <p class="role">Keystone Commerce · 2026</p>
+        <ul>
+          <li>Courier-rate comparison, an attendance app, a daily finance report and an expense ledger.</li>
+          <li>Built with Claude/MCP, Apps Script and Sheets.</li>
+        </ul>
+        <div class="foot"><span class="nolink">Internal tools, not publicly linked.</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <p class="eyebrow">Achievements &amp; Recognition</p>
+    <h2>Recognition along the way</h2>
+    <div class="two">
+      <ol class="timeline">
+        <li><div class="yr">FEB 2026</div><strong>Jury member, Blue Sinks climate storytelling competition</strong><span>by Climating°</span></li>
+        <li><div class="yr">2024</div><strong>National Finalist, Samsung Solve for Tomorrow 2024</strong><span>Bio-D</span></li>
+        <li><div class="yr">2024</div><strong>Invited speaker, Taylor's University &amp; Sunway University, Malaysia</strong><span>Spoke to International Relations students on sustainability policy and leadership.</span></li>
+        <li><div class="yr">2024</div><strong>1st place, Debate</strong><span>World Creativity &amp; Innovation Day</span></li>
+        <li><div class="yr">NOV 2023</div><strong>5th place, Grand Finals, ASEAN–China–India Youth Leadership Summit / Sustainability Startathon, Singapore</strong><span>OSG Youth Alliance. Represented Team India.</span></li>
+        <li><div class="yr">2023</div><strong>CMR University Leadership Award</strong></li>
+      </ol>
+      <aside class="pubs">
+        <h3>Publications</h3>
+        <ul>
+          <li>IJCRT (2023), "Pivotal Role of Communicative English…"</li>
+          <li>IJIRMF (2023)</li>
+          <li>Presented at ICASET 2023, on cybersecurity in smart cities</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="mentoring" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Mentoring &amp; Community</p>
+    <h2>Helping other founders build</h2>
+    <blockquote>
+      <p>“held our journey together, checked in when we were overwhelmed, and kept us grounded.”</p>
+      <cite>Saksham Shreyans &amp; Akul Attre, QuantHunt</cite>
+    </blockquote>
+    <div class="mentor">
+      <article class="card">
+        <h3>Mentor, Samsung Solve for Tomorrow 2026</h3>
+        <p>Mentored <b>QuantHunt</b>, an AI post-quantum cyber-risk platform. It became <b>1 of 4 national winners</b> from 34,000+ team registrations.</p>
+      </article>
+      <article class="card">
+        <h3>IndieJeanous</h3>
+        <p>Also supported IndieJeanous, a textile-waste upcycling startup and <b>SFT 2026 Top 5</b> in Environmental Sustainability.</p>
+      </article>
+      <article class="card">
+        <h3>EDC President &amp; Student Innovation Ambassador</h3>
+        <p>CMR University. Mentored <b>2,500+ students</b>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Skills</p>
+    <h2>What I bring</h2>
+    <div class="skills">
+      <div>
+        <h3>Product</h3>
+        <div class="chips"><span class="chip">Discovery</span><span class="chip">PRDs</span><span class="chip">Roadmap prioritization</span><span class="chip">Go-to-market</span><span class="chip">UAT &amp; release</span><span class="chip">Stakeholder management</span></div>
+      </div>
+      <div>
+        <h3>Partnerships &amp; Programs</h3>
+        <div class="chips"><span class="chip">B2B partnerships</span><span class="chip">Commercial negotiation</span><span class="chip">Cohort selection</span><span class="chip">Demo days</span><span class="chip">Mentor coordination</span></div>
+      </div>
+      <div>
+        <h3>AI &amp; Data</h3>
+        <div class="chips"><span class="chip">Claude</span><span class="chip">MCP</span><span class="chip">AI agents</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Apps Script</span><span class="chip">Workflow automation</span><span class="chip">Advanced spreadsheets</span></div>
+      </div>
+      <div>
+        <h3>Domain</h3>
+        <div class="chips"><span class="chip">Logistics &amp; supply chain</span><span class="chip">EV &amp; mobility</span><span class="chip">Payments (Razorpay, Juspay, Cashfree)</span><span class="chip">Climate &amp; circular economy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Education</p>
+    <h2>Education</h2>
+    <div class="edu">
+      <article class="card">
+        <h3>MCA, CMR University, Bengaluru</h3>
+        <p>Nov 2024 · CGPA 8.5/10, First Class with Distinction</p>
+        <p>Placement Secretary 2023–24</p>
+      </article>
+      <article class="card">
+        <h3>BCA, Pt. Ravishankar Shukla University, Raipur</h3>
+        <p>2019–2021</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk</h2>
+    <p>Open to Product, APM, Founder's Office, GTM and Sustainability roles.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:sahutusharika@gmail.com">sahutusharika@gmail.com</a>
+      <a class="btn" href="tel:+919340434992">+91 93404 34992</a>
+      <a class="btn" href="https://www.linkedin.com/in/sahutusharika" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>Open to Product, APM, Founder's Office, GTM and Sustainability roles · Bengaluru / Remote</footer>
+
+</body>
+</html>
