@@ -862,16 +862,36 @@ function walk(ph, amp, t) {
 
 /* the plane she takes abroad: Bengaluru ⇄ Singapore, Bengaluru ⇄ Malaysia */
 const plane = new THREE.Group(); plane.visible = false; scene.add(plane);
-(() => { const w = new THREE.MeshStandardMaterial({ color: 0xf7f8fa, roughness: 0.45, metalness: 0.1 }), tl = new THREE.MeshStandardMaterial({ color: 0x1e6e6f, roughness: 0.5 }), gd = new THREE.MeshStandardMaterial({ color: 0xc9962b, roughness: 0.4, metalness: 0.4 }), dk = new THREE.MeshBasicMaterial({ color: 0x1b2a33 });
-  const f = put(plane, new THREE.CylinderGeometry(0.42, 0.42, 3, 18), w); f.rotation.x = Math.PI / 2;
-  put(plane, new THREE.SphereGeometry(0.42, 18, 12), w, 0, 0, 1.5, [1, 1, 1.5]);
-  const tc = put(plane, new THREE.ConeGeometry(0.42, 1.3, 18), w, 0, 0, -2.15); tc.rotation.x = -Math.PI / 2;
-  put(plane, G.box(4.6, 0.07, 0.95), w, 0, -0.12, 0.1);
-  [-1, 1].forEach(s => { put(plane, G.box(0.12, 0.34, 0.5), tl, s * 2.3, 0.06, 0); const e = put(plane, new THREE.CylinderGeometry(0.17, 0.17, 0.7, 12), tl, s * 1.05, -0.32, 0.35); e.rotation.x = Math.PI / 2; });
-  put(plane, G.box(1.7, 0.06, 0.5), w, 0, 0.08, -2.2); const fin = put(plane, G.box(0.14, 1.15, 0.75), gd, 0, 0.62, -2.25); fin.rotation.x = -0.35;
-  put(plane, G.box(0.85, 0.08, 2.9), tl, 0, -0.05, 0.1);
-  for (let k = 0; k < 6; k++) [-1, 1].forEach(s => put(plane, G.box(0.02, 0.14, 0.16), dk, s * 0.415, 0.12, 1.0 - k * 0.42));
-  put(plane, G.box(0.5, 0.16, 0.3), dk, 0, 0.2, 1.62);
+const planeBody = new THREE.Group(); plane.add(planeBody);
+/* cartoon plane: chubby toon-shaded body, ink outline, big portholes, spinning propeller, puff trail */
+(() => { const T = c => new THREE.MeshToonMaterial({ color: c });
+  const w = T(0xffffff), tide = T(0x4ec6d4), depth = T(0x1e6e6f), sand = T(0xf2d9b7), gold = T(0xc9a46a), glass = T(0xb6e6e9);
+  const ol = new THREE.MeshBasicMaterial({ color: 0x163f40, side: THREE.BackSide });
+  const SPH = new THREE.SphereGeometry(1, 28, 18);
+  const add = (geo, mat, x, y, z, sc, rx = 0, ry = 0, rz = 0, line = 1.05, par = planeBody) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (sc) m.scale.set(sc[0], sc[1], sc[2]); m.rotation.set(rx, ry, rz); par.add(m);
+    if (line) { const o = new THREE.Mesh(geo, ol); o.scale.setScalar(line); m.add(o); } return m; };
+  add(SPH, w, 0, 0, 0, [0.75, 0.72, 1.7]);                                  // body
+  add(SPH, tide, 0, -0.3, 0.05, [0.74, 0.4, 1.58], 0, 0, 0, 0);             // turquoise belly
+  add(SPH, glass, 0, 0.36, 0.95, [0.5, 0.36, 0.55], -0.25);                 // windscreen
+  add(SPH, depth, 0, 0, 1.66, [0.3, 0.3, 0.3]);                             // nose spinner
+  const prop = new THREE.Group(); prop.position.set(0, 0, 1.92); planeBody.add(prop);
+  add(new THREE.BoxGeometry(0.14, 1.5, 0.05), depth, 0, 0, 0, null, 0, 0, 0, 1.08, prop);
+  add(new THREE.BoxGeometry(1.5, 0.14, 0.05), depth, 0, 0, 0, null, 0, 0, 0, 1.08, prop);
+  add(SPH, sand, 0, -0.18, 0.15, [2.5, 0.13, 0.55]);                        // wings
+  [-1, 1].forEach(sd => add(SPH, gold, sd * 2.35, -0.14, 0.15, [0.18, 0.18, 0.18]));   // gold wing tips
+  add(SPH, sand, 0, 0.18, -1.45, [0.95, 0.09, 0.3]);                        // tailplane
+  add(SPH, gold, 0, 0.62, -1.35, [0.09, 0.62, 0.42], -0.45);                // tail fin
+  const RG = new THREE.CylinderGeometry(0.15, 0.15, 0.06, 20), RT = new THREE.TorusGeometry(0.15, 0.04, 8, 20);
+  [-1, 1].forEach(sd => [0.45, 0, -0.45].forEach(z => {                     // portholes
+    const px = sd * (0.75 * Math.sqrt(1 - (z / 1.7) ** 2) - 0.03);
+    add(RG, glass, px, 0.12, z, null, 0, 0, Math.PI / 2, 0);
+    add(RT, depth, px + sd * 0.01, 0.12, z, null, 0, Math.PI / 2, 0, 0); }));
+  [-1, 1].forEach(sd => { add(new THREE.CylinderGeometry(0.04, 0.04, 0.35, 8), depth, sd * 0.3, -0.75, 0.45, null, 0, 0, 0, 0);
+    add(SPH, depth, sd * 0.3, -0.95, 0.45, [0.13, 0.13, 0.13]); });       // little wheels
+  const puffs = []; for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(SPH, new THREE.MeshToonMaterial({ color: 0xffffff, transparent: true })); plane.add(m); puffs.push(m); }
+  ticks.push(t => { prop.rotation.z = t * 28;
+    puffs.forEach((m, k) => { const u = (t * 0.9 + k / puffs.length) % 1; m.position.set(0, 0.1 + Math.sin(k * 2.1) * 0.15, -2.1 - u * 3.2);
+      m.scale.setScalar(0.18 + u * 0.32); m.material.opacity = 0.85 * (1 - u); }); });
 })();
 const FLIGHTS = { 1: ['Bengaluru', 'Singapore'], 2: ['Singapore', 'Bengaluru'], 3: ['Bengaluru', 'Malaysia'], 4: ['Malaysia', 'Bengaluru'] };
 
@@ -978,7 +998,7 @@ function frame() {
   { const fseg = FLIGHTS[i], inAir = started && fseg && Math.abs(ps - Math.round(ps)) >= 0.2 ? 1 : 0;
     flyK += (inAir - flyK) * Math.min(1, dt * 2.2);
     guide.visible = flyK < 0.5; plane.visible = flyK > 0.03;
-    if (plane.visible) { plane.position.copy(guide.position); plane.position.y += 0.6 + flyK * 1.3 + Math.sin(t * 1.6) * 0.06; plane.rotation.set(-(inAir - flyK) * 0.35, guide.rotation.y, Math.max(-0.5, Math.min(0.5, -dyaw * 1.2))); plane.scale.setScalar(0.95 * Math.min(1, flyK * 1.6)); }
+    if (plane.visible) { plane.position.copy(guide.position); plane.position.y += 0.6 + flyK * 1.3 + Math.sin(t * 1.6) * 0.06; const pd = p >= ps - 0.001 ? 1 : -1, yc = Math.atan2(camera.position.x - plane.position.x, camera.position.z - plane.position.z); plane.rotation.set(0, yc + pd * Math.PI / 2, 0); planeBody.rotation.set(-(inAir - flyK) * 0.4 + Math.sin(t * 1.3) * 0.04, 0, pd * 0.1 + Math.sin(t * 0.9) * 0.05); plane.scale.setScalar(0.72 * Math.min(1, flyK * 1.6)); }
     flightEl.classList.toggle('show', flyK > 0.5);
     if (fseg && flyK > 0.5) { const tx =  (p >= ps - 0.001 ? fseg[0] + ' → ' + fseg[1] : fseg[1] + ' → ' + fseg[0]); if (flightEl.textContent !== tx) flightEl.textContent = tx; } }
 
