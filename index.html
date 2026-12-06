@@ -520,6 +520,9 @@ function gestTick(t, busy, kick) {
 }
 let wasWalking = false;
 
+// gaze: eyes jump to one investor at a time (a quick saccade), the head follows softly; now and then she glances at the slide
+const EYE = { value: new THREE.Vector2() }, LOOK = { value: new THREE.Vector2() }, eyeTgt = new THREE.Vector2(); let gazeNext = 1, gazeWho = -1;
+
 // clicker: when the slide changes her thumb presses the clicker, the hand dips a touch and the tip glows
 const CLICK = { value: 0 }; let clickT = -9;
 function clickNow() { clickT = performance.now() / 1000; }
@@ -534,11 +537,11 @@ function faceTick(t, dt, busy) {
   if (busy) nextNod = Math.max(nextNod, t + 1.2); else if (t > nextNod) { nodT = t; nextNod = t + 3.5 + Math.random() * 3; }
   const nk = (t - nodT) / 1.5; NOD.value = nk >= 0 && nk <= 1 ? (.5 - .5 * Math.cos(nk * Math.PI * 4)) * (1 - .4 * nk) : 0;
 }
-function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl = BLINK; sh.uniforms.uSm = SMILE; sh.uniforms.uNd = NOD; sh.uniforms.uCk = CLICK; sh.uniforms.uHp = { value: new THREE.Vector2((132 / 608 - ax) * pw, (1 - 392 / 1200) * h) }; sh.uniforms.uG = GEST; sh.uniforms.uSh = { value: new THREE.Vector2((315 / 608 - ax) * pw, (1 - 205 / 1200) * h) }; sh.uniforms.uEl = { value: new THREE.Vector2((375 / 608 - ax) * pw, (1 - 365 / 1200) * h) }; sh.uniforms.uWr = { value: new THREE.Vector2((495 / 608 - ax) * pw, (1 - 272 / 1200) * h) }; sh.uniforms.uNk = { value: new THREE.Vector2((.32 - ax) * pw, .846 * h) };
-  sh.vertexShader = 'uniform float uCk;\nuniform vec2 uHp;\nuniform float uNd;\nuniform vec2 uNk;\nuniform vec3 uG;\nuniform vec2 uSh;\nuniform vec2 uEl;\nuniform vec2 uWr;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
-  float nw = smoothstep(.83, .88, uv.y); vec2 nq = transformed.xy - uNk; float na = -uNd * .05 * nw;
+function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl = BLINK; sh.uniforms.uSm = SMILE; sh.uniforms.uNd = NOD; sh.uniforms.uEy = EYE; sh.uniforms.uLk = LOOK; sh.uniforms.uCk = CLICK; sh.uniforms.uHp = { value: new THREE.Vector2((132 / 608 - ax) * pw, (1 - 392 / 1200) * h) }; sh.uniforms.uG = GEST; sh.uniforms.uSh = { value: new THREE.Vector2((315 / 608 - ax) * pw, (1 - 205 / 1200) * h) }; sh.uniforms.uEl = { value: new THREE.Vector2((375 / 608 - ax) * pw, (1 - 365 / 1200) * h) }; sh.uniforms.uWr = { value: new THREE.Vector2((495 / 608 - ax) * pw, (1 - 272 / 1200) * h) }; sh.uniforms.uNk = { value: new THREE.Vector2((.32 - ax) * pw, .846 * h) };
+  sh.vertexShader = 'uniform vec2 uLk;\nuniform float uCk;\nuniform vec2 uHp;\nuniform float uNd;\nuniform vec2 uNk;\nuniform vec3 uG;\nuniform vec2 uSh;\nuniform vec2 uEl;\nuniform vec2 uWr;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
+  float nw = smoothstep(.83, .88, uv.y); vec2 nq = transformed.xy - uNk; float na = (-uNd * .05 - uLk.x * .035) * nw;
   nq = vec2(cos(na) * nq.x - sin(na) * nq.y, sin(na) * nq.x + cos(na) * nq.y); nq.y *= 1.0 - uNd * .03 * nw;
-  transformed.xy = uNk + nq; transformed.y -= uNd * ${(h * .009).toFixed(4)} * nw;
+  transformed.xy = uNk + nq; transformed.y -= uNd * ${(h * .009).toFixed(4)} * nw; transformed.x += uLk.x * ${(h * .006).toFixed(4)} * nw; transformed.y += uLk.y * ${(h * .004).toFixed(4)} * nw;
   { float yy = (1.0 - uv.y) * 1200.0, xx = uv.x * 608.0;
     float xb = mix(318.0, 346.0, smoothstep(230.0, 275.0, yy));
     float am = smoothstep(xb - 4.0, xb + 6.0, xx) * smoothstep(172.0, 186.0, yy) * (1.0 - smoothstep(392.0, 402.0, yy));
@@ -551,12 +554,15 @@ function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl
   { float yy = (1.0 - uv.y) * 1200.0, xx = uv.x * 608.0; vec2 hq = vec2((xx - 180.0) / 58.0, (yy - 368.0) / 34.0);
     float hm = 1.0 - smoothstep(.75, 1.15, length(hq)); vec2 q = transformed.xy - uHp; float ac = -uCk * .07 * hm;
     transformed.xy = uHp + vec2(cos(ac) * q.x - sin(ac) * q.y, sin(ac) * q.x + cos(ac) * q.y); transformed.y -= uCk * ${(h * .0025).toFixed(4)} * hm; }`);
-  sh.fragmentShader = 'uniform float uCk;\nuniform float uBl;\nuniform float uSm;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
+  sh.fragmentShader = 'uniform vec2 uEy;\nuniform float uCk;\nuniform float uBl;\nuniform float uSm;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
   vec2 fuv = vUv;
   { vec2 mc = vec2(.309, .897), mr = vec2(.05, .014); vec2 q = (vUv - mc) / mr; float mw = (1.0 - smoothstep(.7, 1.0, length(q)));
     fuv.y -= uSm * .002 * mw * (.35 + .65 * q.x * q.x); fuv.x -= uSm * .0035 * mw * q.x; }
   { vec2 tq = vec2((vUv.x * 608.0 - 186.0) / 15.0, ((1.0 - vUv.y) * 1200.0 - 352.0) / 7.0); float tw = 1.0 - smoothstep(.6, 1.0, length(tq));
     fuv.y += uCk * tw * (1.8 / 1200.0); }
+  for (int k = 0; k < 2; k++) {
+    vec2 c = k == 0 ? vec2(.2623, .9273) : vec2(.3322, .9353); vec2 r = k == 0 ? vec2(.0165, .0038) : vec2(.0172, .0041);
+    float em = 1.0 - smoothstep(.4, .8, length((vUv - c) / r * vec2(1.0, .85))); fuv -= uEy * r * vec2(.24, .32) * em; }
   vec4 texelColor = texture2D(map, fuv);
   { vec2 lp = vec2(vUv.x * 608.0 - 219.0, (1.0 - vUv.y) * 1200.0 - 351.0); float ld = length(lp);
     texelColor.rgb += uCk * (vec3(1.0, .25, .2) * (1.0 - smoothstep(1.0, 3.2, ld)) * .9 + vec3(1.0, .45, .35) * (1.0 - smoothstep(2.0, 9.0, ld)) * .35); }
