@@ -519,6 +519,11 @@ function gestTick(t, busy, kick) {
   GEST.value.set(.03 * Math.sin(t * .9) + v[0], .025 * Math.sin(t * 1.3 + 1) + v[1], .04 * Math.sin(t * 1.1 + 2) + v[2]);
 }
 let wasWalking = false;
+
+// clicker: when the slide changes her thumb presses the clicker, the hand dips a touch and the tip glows
+const CLICK = { value: 0 }; let clickT = -9;
+function clickNow() { clickT = performance.now() / 1000; }
+function clickTick() { const k = (performance.now() / 1000 - clickT) / .32; CLICK.value = k >= 0 && k <= 1 ? Math.sin(k * Math.PI) ** .6 : 0; }
 const BLINK = { value: 0 }, SMILE = { value: 0 }, NOD = { value: 0 };
 let nextBlink = 2, blinkT = -1, smileT = -9, nextSmile = 4, nodT = -9, nextNod = 2.5;
 function faceTick(t, dt, busy) {
@@ -529,8 +534,8 @@ function faceTick(t, dt, busy) {
   if (busy) nextNod = Math.max(nextNod, t + 1.2); else if (t > nextNod) { nodT = t; nextNod = t + 3.5 + Math.random() * 3; }
   const nk = (t - nodT) / 1.5; NOD.value = nk >= 0 && nk <= 1 ? (.5 - .5 * Math.cos(nk * Math.PI * 4)) * (1 - .4 * nk) : 0;
 }
-function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl = BLINK; sh.uniforms.uSm = SMILE; sh.uniforms.uNd = NOD; sh.uniforms.uG = GEST; sh.uniforms.uSh = { value: new THREE.Vector2((315 / 608 - ax) * pw, (1 - 205 / 1200) * h) }; sh.uniforms.uEl = { value: new THREE.Vector2((375 / 608 - ax) * pw, (1 - 365 / 1200) * h) }; sh.uniforms.uWr = { value: new THREE.Vector2((495 / 608 - ax) * pw, (1 - 272 / 1200) * h) }; sh.uniforms.uNk = { value: new THREE.Vector2((.32 - ax) * pw, .846 * h) };
-  sh.vertexShader = 'uniform float uNd;\nuniform vec2 uNk;\nuniform vec3 uG;\nuniform vec2 uSh;\nuniform vec2 uEl;\nuniform vec2 uWr;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
+function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl = BLINK; sh.uniforms.uSm = SMILE; sh.uniforms.uNd = NOD; sh.uniforms.uCk = CLICK; sh.uniforms.uHp = { value: new THREE.Vector2((132 / 608 - ax) * pw, (1 - 392 / 1200) * h) }; sh.uniforms.uG = GEST; sh.uniforms.uSh = { value: new THREE.Vector2((315 / 608 - ax) * pw, (1 - 205 / 1200) * h) }; sh.uniforms.uEl = { value: new THREE.Vector2((375 / 608 - ax) * pw, (1 - 365 / 1200) * h) }; sh.uniforms.uWr = { value: new THREE.Vector2((495 / 608 - ax) * pw, (1 - 272 / 1200) * h) }; sh.uniforms.uNk = { value: new THREE.Vector2((.32 - ax) * pw, .846 * h) };
+  sh.vertexShader = 'uniform float uCk;\nuniform vec2 uHp;\nuniform float uNd;\nuniform vec2 uNk;\nuniform vec3 uG;\nuniform vec2 uSh;\nuniform vec2 uEl;\nuniform vec2 uWr;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
   float nw = smoothstep(.83, .88, uv.y); vec2 nq = transformed.xy - uNk; float na = -uNd * .05 * nw;
   nq = vec2(cos(na) * nq.x - sin(na) * nq.y, sin(na) * nq.x + cos(na) * nq.y); nq.y *= 1.0 - uNd * .03 * nw;
   transformed.xy = uNk + nq; transformed.y -= uNd * ${(h * .009).toFixed(4)} * nw;
@@ -542,12 +547,19 @@ function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl
     vec2 q;
     q = transformed.xy - uWr; float a3 = uG.z * hm; transformed.xy = uWr + vec2(cos(a3) * q.x - sin(a3) * q.y, sin(a3) * q.x + cos(a3) * q.y);
     q = transformed.xy - uEl; float a2 = uG.y * fm; transformed.xy = uEl + vec2(cos(a2) * q.x - sin(a2) * q.y, sin(a2) * q.x + cos(a2) * q.y);
-    q = transformed.xy - uSh; float a1 = uG.x * am * smoothstep(.0, .1, length(q)); transformed.xy = uSh + vec2(cos(a1) * q.x - sin(a1) * q.y, sin(a1) * q.x + cos(a1) * q.y); }`);
-  sh.fragmentShader = 'uniform float uBl;\nuniform float uSm;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
+    q = transformed.xy - uSh; float a1 = uG.x * am * smoothstep(.0, .1, length(q)); transformed.xy = uSh + vec2(cos(a1) * q.x - sin(a1) * q.y, sin(a1) * q.x + cos(a1) * q.y); }
+  { float yy = (1.0 - uv.y) * 1200.0, xx = uv.x * 608.0; vec2 hq = vec2((xx - 180.0) / 58.0, (yy - 368.0) / 34.0);
+    float hm = 1.0 - smoothstep(.75, 1.15, length(hq)); vec2 q = transformed.xy - uHp; float ac = -uCk * .07 * hm;
+    transformed.xy = uHp + vec2(cos(ac) * q.x - sin(ac) * q.y, sin(ac) * q.x + cos(ac) * q.y); transformed.y -= uCk * ${(h * .0025).toFixed(4)} * hm; }`);
+  sh.fragmentShader = 'uniform float uCk;\nuniform float uBl;\nuniform float uSm;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
   vec2 fuv = vUv;
   { vec2 mc = vec2(.309, .897), mr = vec2(.05, .014); vec2 q = (vUv - mc) / mr; float mw = (1.0 - smoothstep(.7, 1.0, length(q)));
     fuv.y -= uSm * .002 * mw * (.35 + .65 * q.x * q.x); fuv.x -= uSm * .0035 * mw * q.x; }
+  { vec2 tq = vec2((vUv.x * 608.0 - 186.0) / 15.0, ((1.0 - vUv.y) * 1200.0 - 352.0) / 7.0); float tw = 1.0 - smoothstep(.6, 1.0, length(tq));
+    fuv.y += uCk * tw * (1.8 / 1200.0); }
   vec4 texelColor = texture2D(map, fuv);
+  { vec2 lp = vec2(vUv.x * 608.0 - 219.0, (1.0 - vUv.y) * 1200.0 - 351.0); float ld = length(lp);
+    texelColor.rgb += uCk * (vec3(1.0, .25, .2) * (1.0 - smoothstep(1.0, 3.2, ld)) * .9 + vec3(1.0, .45, .35) * (1.0 - smoothstep(2.0, 9.0, ld)) * .35); }
   float lid = max(uBl, uSm * .42);
   if (lid > .01) {
     for (int k = 0; k < 2; k++) {
@@ -660,7 +672,8 @@ function frame() {
   { WK.visible = started; const k = Math.min(1, sq / W_END), WA_ = .12, WB_ = .15, vm = 1 / (1 - WA_ / 2 - WB_ / 2), e = k < WA_ ? vm * k * k / (2 * WA_) : k < 1 - WB_ ? vm * (WA_ / 2 + k - WA_) : 1 - vm * (1 - k) * (1 - k) / (2 * WB_); wPrev.copy(WK.position); WK.position.lerpVectors(W_A, W_B, e); if (started) wPh += Math.abs(wPrev.sub(WK.position).dot(W_AX)) / .78;
     const walking = started && k < .97, ph = wPh; const want = walking ? 'walk1' : 'present'; const fr = ph % 1, pass = (1 - Math.abs(1 - 2 * fr)) * .8 + (.5 - .5 * Math.cos(fr * Math.PI * 2)) * .2; LEG.value += ((walking ? -.12 + .32 * pass : 0) - LEG.value) * Math.min(1, dt * (walking ? 30 : 8)); HAIR.value = ph * Math.PI * 2 - 1.1;
     for (const n in WPOSE) { const p = WPOSE[n]; p.w += ((n === want ? 1 : 0) - p.w) * Math.min(1, dt * (walking ? 18 : 6)); p.m.material.opacity = p.w; p.m.visible = p.w > .01; }
-    faceTick(t, dt, walking); gestTick(t, walking, wasWalking && !walking); wasWalking = walking; const s = Math.sin(ph * Math.PI * 2);
+    if (started && sq >= T_LID - .25 && !frame.clicked) { frame.clicked = true; clickNow(); }
+    faceTick(t, dt, walking); clickTick(); gestTick(t, walking, wasWalking && !walking); wasWalking = walking; const s = Math.sin(ph * Math.PI * 2);
     if (walking) { const c = .5 - .5 * Math.cos(ph * Math.PI * 2); WB.position.y = c * .024; WB.rotation.z = -.018 + Math.sin(ph * Math.PI) * .008; WB.scale.y = 1 - (1 - c) * .004; }
     else { WB.position.y *= .9; WB.rotation.z = Math.sin(t * .55) * .01; WB.scale.y = 1 + Math.sin(t * 1.6) * .005; } }
   const moving = started && (sq < 3 || (sq > 5.8 && sq < 8));
