@@ -350,6 +350,39 @@ const body = new THREE.Group(); her.add(body);
 const HH = 1.86, POSE = {}, TL = new THREE.TextureLoader();
 /* the walk: each trouser leg swings from the hip in the vertex shader, so the legs really pass each other */
 const LEG = { value: 0 }; const HAIR = { value: 0 };
+// blink + warm smile on the presenting pose: eyelids drawn from the skin just above each eye, smile lifts the mouth corners and softly squints the eyes
+const BLINK = { value: 0 }, SMILE = { value: 0 };
+let nextBlink = 2, blinkT = -1, smileT = -9, nextSmile = 4;
+function faceTick(t, dt, busy) {
+  if (t > nextBlink) { blinkT = t; nextBlink = t + 2.2 + Math.random() * 3.2 + (Math.random() < .2 ? -1.8 : 0); }
+  const bk = (t - blinkT) / .17; BLINK.value = bk >= 0 && bk <= 1 ? Math.sin(bk * Math.PI) : 0;
+  if (!busy && t > nextSmile) { smileT = t; nextSmile = t + 5 + Math.random() * 4; }
+  const sk = (t - smileT) / 2.2; SMILE.value = sk >= 0 && sk <= 1 ? Math.sin(sk * Math.PI) ** .7 : 0;
+}
+function faceRig(mat) { mat.onBeforeCompile = sh => { sh.uniforms.uBl = BLINK; sh.uniforms.uSm = SMILE;
+  sh.fragmentShader = 'uniform float uBl;\nuniform float uSm;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
+  vec2 fuv = vUv;
+  { vec2 mc = vec2(.309, .897), mr = vec2(.05, .014); vec2 q = (vUv - mc) / mr; float mw = (1.0 - smoothstep(.7, 1.0, length(q)));
+    fuv.y -= uSm * .002 * mw * (.35 + .65 * q.x * q.x); fuv.x -= uSm * .0035 * mw * q.x; }
+  vec4 texelColor = texture2D(map, fuv);
+  float lid = max(uBl, uSm * .42);
+  if (lid > .01) {
+    for (int k = 0; k < 2; k++) {
+      vec2 c = k == 0 ? vec2(.2623, .9273) : vec2(.3322, .9353); vec2 r = k == 0 ? vec2(.0165, .0038) : vec2(.0172, .0041);
+      vec2 p = (vUv - c) / r; float inE = 1.0 - smoothstep(1.05, 1.3, length(p * vec2(1.0, .8)));
+      if (inE > 0.0) {
+        float edge = mix(1.25, -.8, lid) + .45 * p.x * p.x * lid;
+        vec3 skin = texture2D(map, vec2(vUv.x, c.y + r.y * 2.3)).rgb;
+        float cov = smoothstep(edge - .12, edge + .12, p.y) * inE;
+        texelColor.rgb = mix(texelColor.rgb, skin, cov);
+        float lash = (1.0 - smoothstep(.0, .3, abs(p.y - edge))) * inE * smoothstep(.15, .5, lid);
+        texelColor.rgb = mix(texelColor.rgb, vec3(.13, .08, .06), lash * .85);
+      }
+    }
+  }
+  texelColor = mapTexelToLinear(texelColor);
+  diffuseColor *= texelColor;`); }; }
+
 function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uHr = HAIR; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
   sh.vertexShader = 'uniform float uTh;\nuniform float uHr;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
   float kk = 1.0 - smoothstep(.29, .49, uv.y); float sd = smoothstep(-.035, .035, uv.x - .445);
@@ -370,7 +403,7 @@ function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh 
 [['present', 608, .31], ['walk1', 597, .463]].forEach(([n, w, ax]) => {
   const pw = HH * w / 1200, g = new THREE.PlaneGeometry(pw, HH, n === 'walk1' ? 24 : 1, n === 'walk1' ? 60 : 1); g.translate((.5 - ax) * pw, HH / 2, 0);
   const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .03, depthWrite: false, toneMapped: false, opacity: 0 });
-  if (n === 'walk1') legRig(mat, pw, HH, ax); const m = new THREE.Mesh(g, mat); m.renderOrder = 2; body.add(m); POSE[n] = { m, w: 0 };
+  if (n === 'walk1') legRig(mat, pw, HH, ax); else faceRig(mat); const m = new THREE.Mesh(g, mat); m.renderOrder = 2; body.add(m); POSE[n] = { m, w: 0 };
   TL.load('img/pose-' + n + '.webp', tx => { tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 8; mat.map = tx; mat.needsUpdate = true; }); });
 /* where she stands: two spots left of the screen; she strolls between them as slides change */
 const SPOTS = [-3.25, -2.45]; let spot = 0, goalX = SPOTS[0], walking = false, stepPh = 0, face = 1, entered = false;
@@ -473,6 +506,7 @@ function frame() {
   if (walking) { const s = Math.sin(stepPh * Math.PI * 2); body.position.y = Math.abs(Math.sin(stepPh * Math.PI * 2)) * .028; body.rotation.z = s * .012; body.scale.y = 1 - Math.abs(s) * .006; }
   else { body.position.y += (0 - body.position.y) * .1; body.rotation.z = Math.sin(t * .55) * .01 + Math.sin(t * 1.3) * .003; body.scale.y = 1 + Math.sin(t * 1.6) * .005; body.position.x = Math.sin(t * .55) * .02; }
   blob.position.x = body.position.x;
+  faceTick(t, dt, walking);
   people.forEach((h, i) => { h.rotation.x = Math.max(0, Math.sin(t * .7 + i * 2.1)) ** 8 * .14; h.rotation.y = Math.sin(t * .23 + i) * .12; });
   steam.forEach((s, i) => { const p = (t * .35 + i * .33) % 1; s.position.y = 1.0 + p * .3; s.material.opacity = Math.sin(p * Math.PI) * .7; });
   const d = baseDist * (reduce ? 1 : 1 + Math.sin(t * .15) * .01);
