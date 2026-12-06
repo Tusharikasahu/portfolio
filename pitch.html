@@ -344,22 +344,28 @@ plant(-4.9, -2.3, 1.15); plant(7.2, -2.2, 1.3); plant(-7.6, .4, 1.4);
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff1d6 })); bulb.position.set(x, 4.5, 2.4); scene.add(bulb); });
 
 /* her: the painted portrait, standing beside the screen */
-const her = new THREE.Group(); her.position.set(-7.6, 0, .05); her.scale.setScalar(1.08); scene.add(her);
+const her = new THREE.Group(); her.position.set(-6.2, 0, .05); her.scale.setScalar(1.08); scene.add(her);
 const body = new THREE.Group(); her.add(body);
 /* three painted poses; each plane is anchored at her hips so switching poses doesn't jump */
 const HH = 1.86, POSE = {}, TL = new THREE.TextureLoader();
 /* the walk: each trouser leg swings from the hip in the vertex shader, so the legs really pass each other */
 const LEG = { value: 0 }; const HAIR = { value: 0 };
 // blink + warm smile on the presenting pose: eyelids drawn from the skin just above each eye, smile lifts the mouth corners and softly squints the eyes
-const BLINK = { value: 0 }, SMILE = { value: 0 };
-let nextBlink = 2, blinkT = -1, smileT = -9, nextSmile = 4;
+const BLINK = { value: 0 }, SMILE = { value: 0 }, NOD = { value: 0 };
+let nextBlink = 2, blinkT = -1, smileT = -9, nextSmile = 4, nodT = -9, nextNod = 2.5;
 function faceTick(t, dt, busy) {
   if (t > nextBlink) { blinkT = t; nextBlink = t + 2.2 + Math.random() * 3.2 + (Math.random() < .2 ? -1.8 : 0); }
   const bk = (t - blinkT) / .17; BLINK.value = bk >= 0 && bk <= 1 ? Math.sin(bk * Math.PI) : 0;
   if (!busy && t > nextSmile) { smileT = t; nextSmile = t + 5 + Math.random() * 4; }
   const sk = (t - smileT) / 2.2; SMILE.value = sk >= 0 && sk <= 1 ? Math.sin(sk * Math.PI) ** .7 : 0;
+  if (busy) nextNod = Math.max(nextNod, t + 1.2); else if (t > nextNod) { nodT = t; nextNod = t + 3.5 + Math.random() * 3; }
+  const nk = (t - nodT) / 1.5; NOD.value = nk >= 0 && nk <= 1 ? (.5 - .5 * Math.cos(nk * Math.PI * 4)) * (1 - .4 * nk) : 0;
 }
-function faceRig(mat) { mat.onBeforeCompile = sh => { sh.uniforms.uBl = BLINK; sh.uniforms.uSm = SMILE;
+function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl = BLINK; sh.uniforms.uSm = SMILE; sh.uniforms.uNd = NOD; sh.uniforms.uNk = { value: new THREE.Vector2((.32 - ax) * pw, .846 * h) };
+  sh.vertexShader = 'uniform float uNd;\nuniform vec2 uNk;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
+  float nw = smoothstep(.83, .88, uv.y); vec2 nq = transformed.xy - uNk; float na = -uNd * .05 * nw;
+  nq = vec2(cos(na) * nq.x - sin(na) * nq.y, sin(na) * nq.x + cos(na) * nq.y); nq.y *= 1.0 - uNd * .03 * nw;
+  transformed.xy = uNk + nq; transformed.y -= uNd * ${(h * .009).toFixed(4)} * nw;`);
   sh.fragmentShader = 'uniform float uBl;\nuniform float uSm;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
   vec2 fuv = vUv;
   { vec2 mc = vec2(.309, .897), mr = vec2(.05, .014); vec2 q = (vUv - mc) / mr; float mw = (1.0 - smoothstep(.7, 1.0, length(q)));
@@ -401,12 +407,12 @@ function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh 
   vec2 ql = transformed.xy - uSL; float al = aa * wl; transformed.xy = mix(transformed.xy, uSL + vec2(cos(al) * ql.x - sin(al) * ql.y, sin(al) * ql.x + cos(al) * ql.y), step(.001, wl));
   vec2 qr = transformed.xy - uSR; float ar = -aa * wr; transformed.xy = mix(transformed.xy, uSR + vec2(cos(ar) * qr.x - sin(ar) * qr.y, sin(ar) * qr.x + cos(ar) * qr.y), step(.001, wr));`); }; }
 [['present', 608, .31], ['walk1', 597, .463]].forEach(([n, w, ax]) => {
-  const pw = HH * w / 1200, g = new THREE.PlaneGeometry(pw, HH, n === 'walk1' ? 24 : 1, n === 'walk1' ? 60 : 1); g.translate((.5 - ax) * pw, HH / 2, 0);
+  const pw = HH * w / 1200, g = new THREE.PlaneGeometry(pw, HH, n === 'walk1' ? 24 : 12, 60); g.translate((.5 - ax) * pw, HH / 2, 0);
   const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .03, depthWrite: false, toneMapped: false, opacity: 0 });
-  if (n === 'walk1') legRig(mat, pw, HH, ax); else faceRig(mat); const m = new THREE.Mesh(g, mat); m.renderOrder = 2; body.add(m); POSE[n] = { m, w: 0 };
+  if (n === 'walk1') legRig(mat, pw, HH, ax); else faceRig(mat, pw, HH, ax); const m = new THREE.Mesh(g, mat); m.renderOrder = 2; body.add(m); POSE[n] = { m, w: 0 };
   TL.load('img/pose-' + n + '.webp', tx => { tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 8; mat.map = tx; mat.needsUpdate = true; }); });
 /* where she stands: two spots left of the screen; she strolls between them as slides change */
-const SPOTS = [-3.25, -2.45]; let spot = 0, goalX = SPOTS[0], walking = false, stepPh = 0, face = 1, entered = false;
+const SPOTS = [-3.25, -2.45]; let spot = 0, goalX = SPOTS[0], walking = false, stepPh = 0, walkT = 0, face = 1, entered = false;
 function strollTo(x) { goalX = x; walking = Math.abs(her.position.x - x) > .02; }
 const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .5), new THREE.MeshBasicMaterial({ map: ctex(128, 64, (x) => { const g = x.createRadialGradient(64, 32, 4, 64, 32, 60); g.addColorStop(0, 'rgba(30,60,60,.42)'); g.addColorStop(1, 'rgba(30,60,60,0)'); x.setTransform(1, 0, 0, .5, 0, 16); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false }));
 blob.rotation.x = -Math.PI / 2; blob.position.set(.05, .01, .05); her.add(blob);
@@ -499,11 +505,11 @@ function frame() {
   // her motion: an unhurried walk (two strides, soft bob and sway), then a warm presenting stance that breathes and shifts weight
   const dt = Math.min(.05, t - (frame.lt || t)); frame.lt = t;
   const dx = goalX - her.position.x;
-  if (walking) { const v = .95 * dt * (reduce ? 3 : 1); if (Math.abs(dx) <= v) { her.position.x = goalX; walking = false; } else { her.position.x += Math.sign(dx) * v; face = Math.sign(dx); } stepPh += dt * .95; }
-  const want = walking ? 'walk1' : 'present'; const pass = Math.abs(Math.sin(stepPh * Math.PI * 2)); LEG.value += ((walking ? -.1 + .3 * pass : 0) - LEG.value) * Math.min(1, dt * (walking ? 30 : 8)); HAIR.value = stepPh * Math.PI * 4 - 1.1;
+  if (walking) { walkT += dt; const v = .72 * Math.min(1, .35 + walkT * 1.6) * Math.min(1, .3 + Math.abs(dx) * 2.2) * dt * (reduce ? 3 : 1), x0 = her.position.x; if (Math.abs(dx) <= v) { her.position.x = goalX; walking = false; } else { her.position.x += Math.sign(dx) * v; face = Math.sign(dx); } stepPh += Math.abs(her.position.x - x0) / .59; } else walkT = 0;
+  const want = walking ? 'walk1' : 'present'; const fr = stepPh % 1, pass = (1 - Math.abs(1 - 2 * fr)) * .8 + (.5 - .5 * Math.cos(fr * Math.PI * 2)) * .2; LEG.value += ((walking ? -.12 + .32 * pass : 0) - LEG.value) * Math.min(1, dt * (walking ? 30 : 8)); HAIR.value = stepPh * Math.PI * 2 - 1.1;
   for (const n in POSE) { const p = POSE[n]; const tgt = n === want ? 1 : 0; p.w += (tgt - p.w) * Math.min(1, dt * (walking ? 18 : 7)); p.m.material.opacity = p.w; p.m.visible = p.w > .01; }
   const sc = walking ? face : 1; body.scale.x += (sc - body.scale.x) * Math.min(1, dt * 10);
-  if (walking) { const s = Math.sin(stepPh * Math.PI * 2); body.position.y = Math.abs(Math.sin(stepPh * Math.PI * 2)) * .028; body.rotation.z = s * .012; body.scale.y = 1 - Math.abs(s) * .006; }
+  if (walking) { const c = .5 - .5 * Math.cos(stepPh * Math.PI * 2); body.position.y += (c * .022 - body.position.y) * Math.min(1, dt * 20); body.rotation.z += (-.018 + Math.sin(stepPh * Math.PI) * .008 - body.rotation.z) * Math.min(1, dt * 8); body.scale.y = 1 - (1 - c) * .004; }
   else { body.position.y += (0 - body.position.y) * .1; body.rotation.z = Math.sin(t * .55) * .01 + Math.sin(t * 1.3) * .003; body.scale.y = 1 + Math.sin(t * 1.6) * .005; body.position.x = Math.sin(t * .55) * .02; }
   blob.position.x = body.position.x;
   faceTick(t, dt, walking);
