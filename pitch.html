@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tusharika Sahu | The Pitch</title>
+<meta name="description" content="Tusharika Sahu pitches her own story in a quiet café: ten slides from Raipur to what comes next. Product and founder's-office operator, sustainability founder.">
+<meta property="og:title" content="Tusharika Sahu | Product & Founder's Office">
+<meta property="og:description" content="I turn messy problems into shipped products, signed partnerships and programs that run on time.">
+<meta name="theme-color" content="#1E6E6F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E6E6F'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23fff' text-anchor='middle'%3ETS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#163F40;--muted:#4F7F80;--depth:#1E6E6F;--tide:#4EC6D4;--mist:#B6E6E9;--sand:#F2D9B7;--gold:#C9A46A;--soft:#DDF3F1;--line:rgba(30,110,111,.16);
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;--panel:400px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:16px/1.55 var(--sans);color:var(--ink);background:#EEF4F2 url(img/marble.jpg) center/cover}
+canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+a{color:var(--depth)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--tide);outline-offset:2px;border-radius:8px}
+
+.top{position:fixed;z-index:5;top:0;left:0;right:calc(var(--panel) + 28px);display:flex;justify-content:space-between;align-items:center;padding:16px 22px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font:600 1.15rem var(--serif);color:var(--depth);text-decoration:none}
+.brand em{font-style:italic;font-weight:400;color:var(--gold)}
+.tl{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);border:1px solid var(--line);font-size:.84rem;font-weight:600;color:var(--depth);text-decoration:none}
+.pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* speaker notes: right column on desktop, bottom sheet on phones */
+#notes{position:fixed;z-index:4;top:16px;right:16px;bottom:16px;width:var(--panel);display:flex;flex-direction:column;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(30,110,111,.55);overflow:hidden}
+#notes .scroll{flex:1;overflow:auto;padding:24px 26px 18px}
+.eb{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+#notes h1{font:600 1.75rem/1.12 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.role{color:var(--muted);font-weight:500;margin:0 0 14px;font-size:.95rem}
+#body p{margin:0 0 10px}
+#body ul{margin:0 0 12px;padding-left:18px}#body li{margin:0 0 7px}
+#body h3{font:600 1.02rem var(--serif);margin:16px 0 8px}
+#body blockquote{margin:14px 0 8px;padding-left:14px;border-left:2px solid var(--gold);font:italic 400 1.08rem/1.42 var(--serif)}
+#body cite{display:block;margin-top:4px;font:500 .78rem var(--sans);color:var(--muted);font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:.74rem;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--depth);background:#fff}
+.chip.gold{border-color:rgba(201,164,106,.45);color:#8A6A3A}
+.pillars{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 4px}
+.pillar{border-radius:14px;padding:12px;border:1px solid var(--line)}
+.pillar h3{margin:0 0 6px!important}
+.hintp{display:none}
+.me{display:none}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.gal button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#eee}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal button:hover img{transform:scale(1.05)}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.88rem;color:var(--depth);text-decoration:none}
+.btn.primary{background:var(--depth);border-color:var(--depth);color:#fff}
+.credit{font-size:.72rem;color:var(--muted);margin-top:14px;opacity:.85}
+
+.ctrl{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);background:rgba(248,252,251,.9)}
+.ctrl .nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--depth);flex:none}
+.ctrl .nb.next{background:var(--depth);border-color:var(--depth);color:#fff;width:auto;padding:0 18px 0 20px;border-radius:999px;font-weight:600;gap:6px;display:inline-flex;align-items:center}
+.ctrl .nb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ctrl .nb:disabled{opacity:.35;cursor:default}
+.dots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(30,110,111,.22)}
+.dots button.on{background:var(--gold);width:20px;border-radius:5px}
+.count{font:600 .78rem var(--sans);color:var(--muted);letter-spacing:.08em;min-width:46px;text-align:center}
+
+/* intro card when the page is opened directly */
+#intro{position:fixed;z-index:8;inset:0;display:grid;place-items:center;background:rgba(238,244,242,.72);backdrop-filter:blur(6px);transition:opacity .5s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .card{max-width:440px;margin:20px;padding:30px 30px 26px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(30,110,111,.6);text-align:center}
+#intro h2{font:600 1.9rem/1.1 var(--serif);margin:4px 0 10px}
+#intro p{color:var(--muted);margin:0 0 18px}
+
+#lb{position:fixed;z-index:9;inset:0;background:rgba(14,30,30,.9);display:none;place-items:center;padding:20px}
+#lb.show{display:grid}
+#lb img{max-width:min(1100px,92vw);max-height:78vh;border-radius:12px;display:block}
+#lbcap{color:#e8f3f2;font-size:.86rem;margin-top:10px;text-align:center;max-width:800px}
+#lb .x,#lb .prev,#lb .next{position:absolute;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem}
+#lb .x{top:18px;right:18px}#lb .prev{left:18px;top:50%}#lb .next{right:18px;top:50%}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  :root{--panel:0px}
+  .top{right:0;padding:12px 14px}
+  .tl .pill span{display:none}
+  #notes{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:min(48vh,440px);border-radius:20px}
+  #notes .scroll{padding:18px 18px 12px}
+  #notes h1{font-size:1.4rem}
+  .dots{display:none}.ctrl{justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="index.html" target="_top">Tusharika <em>Sahu</em></a>
+  <nav class="tl">
+    <a class="pill" href="index.html#desk" target="_top" title="Back to my laptop"><svg viewBox="0 0 32 32"><path d="M7 12h18l-2.6 13.6a2 2 0 0 1-2 1.6h-8.8a2 2 0 0 1-2-1.6z"/><path d="M6 12h20"/><path d="M11 4c-1.2 1.4 1.2 2.6 0 4M15 3.5c-1.2 1.4 1.2 2.6 0 4M19 4c-1.2 1.4 1.2 2.6 0 4" stroke="#C9A46A"/></svg><span>My laptop</span></a>
+    <a class="pill" href="one-page.html" target="_top" title="One-page version"><svg viewBox="0 0 32 32"><path d="M9 4h10l6 6v18H9z"/><path d="M19 4v6h6M13 16h8M13 21h6"/></svg><span>One-page</span></a>
+  </nav>
+</header>
+
+<aside id="notes" aria-label="Pitch notes">
+  <div class="scroll" id="scroll">
+    <p class="eb" id="eb"></p>
+    <h1 id="ttl" aria-live="polite"></h1>
+    <p class="role" id="role"></p>
+    <div id="body"></div>
+    <p class="credit" id="credit"></p>
+  </div>
+  <div class="ctrl">
+    <button class="nb prev" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+    <span class="count" id="count"></span>
+    <button class="nb next" id="next" aria-label="Next slide"><span id="nextTx">Next</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</aside>
+
+<div id="intro"><div class="card">
+  <p class="eb">A quiet café · ten slides</p>
+  <h2>Pull up a chair. I'll pitch you my story.</h2>
+  <p>Ten slides, from Raipur to what comes next. Use the arrows, your keyboard, or swipe.</p>
+  <button class="btn primary" id="go">Start the pitch</button>
+</div></div>
+
+<div id="lb" role="dialog" aria-label="Photo"><div><img alt=""><p id="lbcap"></p></div>
+  <button class="x" aria-label="Close">×</button><button class="prev" aria-label="Previous photo">‹</button><button class="next" aria-label="Next photo">›</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const CH = [
+ {year:'2019', nav:'Raipur', eyebrow:'2019 – 2021 · Raipur', title:'Where it starts',
+  role:'BCA, Pt. Ravishankar Shukla University',
+  html:`<p>A Bachelor of Computer Applications in Raipur. The technical ground that everything after it stands on.</p>
+  <p>From here the path leads to Bengaluru, and from code towards the question of what technology is for.</p>
+  <div class="chips"><span class="chip">BCA · 2019–2021</span><span class="chip">Raipur → Bengaluru</span></div>`},
+ {year:'2023', nav:'CMR University', eyebrow:'Bengaluru · MCA, Nov 2024', title:'Finding my voice at CMR University',
+  role:'MCA · CGPA 8.5/10, First Class with Distinction',
+  html:`<ul>
+   <li>EDC President &amp; Student Innovation Ambassador. Led the innovation lab and mentored 2,500+ students.</li>
+   <li>Placement Secretary (2023–24), student council member and Class Representative.</li>
+   <li>CMR University Leadership Award (2023).</li>
+   <li>1st place, Debate, World Creativity &amp; Innovation Day (2024).</li>
+   <li>Research papers in IJCRT and IJIRMF (2023); presented at ICASET 2023, on cybersecurity in smart cities.</li></ul>
+  <p class="hintp" style="font-size:.84rem;color:var(--muted)">Click the pins on the campus to visit each stop.</p>
+  <blockquote>“not only hardworking and intelligent but also incredibly kind-hearted.”<cite>Vindhya Umapathy, mentor (LinkedIn recommendation, 2023)</cite></blockquote>`},
+ {year:'Nov 2023', nav:'Singapore', eyebrow:'Nov 2023 · Singapore', title:'Forty hours in Singapore',
+  role:'Represented Team India · OSG Youth Alliance',
+  html:`<p>At the ASEAN–China–India Youth Leadership Summit / Sustainability Startathon, five of us from five countries had 40 hours to turn an idea into a venture.</p>
+  <p>The idea was Bio-D: packaging made from rice straw. We placed <b>5th at the Grand Finals</b>.</p>
+  <blockquote>“Finishing 5th was lovely, but the people were the real win.”</blockquote>
+  <div class="chips"><span class="chip">40 hours</span><span class="chip">5 countries</span><span class="chip">5th place, Grand Finals</span></div>
+  <div class="gal" data-gal="sg"></div>`},
+ {year:'2024', nav:'Bio-D', eyebrow:'2023 – 2024 · Founder', title:'Bio-D: packaging grown from stubble',
+  role:'Rice-straw biodegradable packaging venture',
+  html:`<ul>
+   <li>Turned crop stubble that is usually burned into a nanocellulose packaging film, as a plastic alternative (SDG 12).</li>
+   <li>Did the customer discovery, value-chain mapping, market sizing, B2B model and go-to-market plan.</li>
+   <li><b>National Finalist, Samsung Solve for Tomorrow 2024.</b></li></ul>
+  <div class="chips"><span class="chip green">Climate</span><span class="chip gold">0→1</span><span class="chip green">Founder</span></div>
+  <h3>From the pitch deck</h3><div class="gal" data-gal="bd"></div>`},
+ {year:'2024', nav:'Malaysia', eyebrow:'2024 · Malaysia', title:'A guest lecture in Malaysia',
+  role:"Invited speaker · Taylor's University & Sunway University",
+  html:`<p>Invited to Malaysia to speak to International Relations students at Taylor's University and Sunway University, on sustainability policy and leadership.</p>
+  <div class="chips"><span class="chip green">2 universities</span><span class="chip gold">International Relations students</span><span class="chip green">Sustainability policy &amp; leadership</span></div>
+  <div class="gal" data-gal="my"></div>`},
+ {year:'2024–25', nav:'Future Founders', eyebrow:'Mar 2024 – Jul 2025 · Bengaluru', title:'Teaching 500 students to build',
+  role:'Project Lead · The Future Founders Co.',
+  html:`<ul>
+   <li>Scaled The India Sustainability Startathon and Future Talks Internship to 500+ students, with weekly workshops for 150+ global participants.</li>
+   <li>Led cross-functional teams across development, outreach and operations, and shipped every cycle on schedule.</li></ul>
+  <div class="chips"><span class="chip">500+ students</span><span class="chip">150+ global participants</span><span class="chip">Every cycle on schedule</span></div>`},
+ {year:'2025–26', nav:'Govt. of Karnataka', eyebrow:'Aug 2025 – May 2026 · Bengaluru', title:"Picking Karnataka's Top 100",
+  role:'Technical Executive · KITS, Dept. of Electronics, IT & BT, Government of Karnataka',
+  html:`<ul>
+   <li>Core team for Elevate, Karnataka's flagship startup program. Designed the program and screened applicants down to a Top 100 cohort.</li>
+   <li>Delivered the Top 100 showcase at Bengaluru Tech Summit 2025 (Future Makers Conclave), and shaped the design of Elevate Next 2026.</li>
+   <li>Product-owned two government web platforms, the IT/BT Department and the Startup Cell, from design to delivery, including the Karnataka State Data Centre back end.</li></ul>
+  <div class="chips"><span class="chip">Top 100 cohort</span><span class="chip">Bengaluru Tech Summit 2025</span><span class="chip">2 government platforms</span></div>`},
+ {year:'2026', nav:'Keystone', eyebrow:'May 2026 – Oct 2026 · Bengaluru', title:'Wiring up a logistics startup',
+  role:"Lead – Product Strategy, Growth & Operations, Founder's Office · Keystone Commerce",
+  html:`<ul>
+   <li>Led the carrier API integrations with Shadowfax and DTDC, from sandbox to production, with engineering on workflows, UAT and go-live.</li>
+   <li>Owned pre-sales and B2B partnerships with 6 mobility, logistics and fintech players.</li>
+   <li>Built AI-first internal tools (Claude, MCP, SQL, Python, Apps Script) that replaced manual spreadsheets.</li>
+   <li>Ran founder's-office operations, and built pitch decks and a 200+ firm investor database for fundraising.</li></ul>
+  <div class="chips"><span class="chip">6 partners</span><span class="chip">2 carrier APIs live</span><span class="chip">200+ investor database</span></div>`},
+ {year:'2026', nav:'Mentoring', eyebrow:'2026 · Giving it back', title:'Lighting the way for the next founders',
+  role:'Mentor to Samsung Solve for Tomorrow founders, 2025 and 2026',
+  html:`<ul>
+   <li>Mentored <b>Percevia</b> (Tushar Shaw), AI smart glasses for the visually impaired. It won ₹25 lakh at Samsung Solve for Tomorrow 2025.</li>
+   <li>Mentored <b>QuantHunt</b>, an AI post-quantum cyber-risk platform. It became 1 of 4 national winners from 34,000+ team registrations.</li>
+   <li>Also supported IndieJeanous, a textile-waste upcycling startup and SFT 2026 Top 5 in Environmental Sustainability.</li>
+   <li>Jury member, Blue Sinks climate storytelling competition by Climating° (Feb 2026).</li></ul>
+  <blockquote>“held our journey together, checked in when we were overwhelmed, and kept us grounded.”<cite>Saksham Shreyans &amp; Akul Attre, QuantHunt</cite></blockquote>`},
+ {year:'Next', nav:"What's next", eyebrow:'Now · Bengaluru', title:'What I bring next',
+  role:'Product strategy · Go-to-market · Sustainability',
+  html:`<img class="me sm" src="img/portrait.jpg" alt=""><p>I turn messy problems into shipped products, signed partnerships and programs that run on time.</p>
+  <div class="pillars">
+   <div class="pillar s"><h3>Sustainability</h3><div class="chips"><span class="chip plain">Climate &amp; circular economy</span><span class="chip plain">Founder, Bio-D</span><span class="chip plain">Sustainability programs</span><span class="chip plain">EV &amp; mobility</span></div></div>
+   <div class="pillar t"><h3>Strategy</h3><div class="chips"><span class="chip plain">Product discovery</span><span class="chip plain">Roadmap prioritization</span><span class="chip plain">Go-to-market</span><span class="chip plain">B2B partnerships</span><span class="chip plain">Commercial negotiation</span><span class="chip plain">Cohort selection</span></div></div>
+  </div>
+  <h3>How I build</h3><div class="chips"><span class="chip plain">Claude</span><span class="chip plain">MCP</span><span class="chip plain">AI agents</span><span class="chip plain">SQL</span><span class="chip plain">Python</span><span class="chip plain">Apps Script</span><span class="chip plain">PRDs</span><span class="chip plain">UAT &amp; release</span></div>
+  <h3>Latest build</h3><p>Venture Progress &amp; Readiness Tracker (Nov 2026): a working incubator tool. <a href="https://tusharikasahu.github.io/ils-venture-progress/" target="_blank" rel="noopener">Open it live ↗</a></p>
+  <div class="cta"><a class="btn primary" href="mailto:sahutusharika@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/sahutusharika" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="resume.pdf" download>Resume</a><a class="btn" href="tel:+919340434992">+91 93404 34992</a></div>`}
+];
+const N = CH.length;
+// the real place behind each chapter: photos from Wikimedia Commons, credited in the viewer
+const PLACES = [
+ ['Chhattisgarh', 'Chitrakote Falls, Bastar', 'Chitrakote Falls, Bastar, Chhattisgarh. Photo: Shaswat Nimesh, CC BY-SA 4.0'],
+ ['Bengaluru, Karnataka', 'Bangalore Palace', 'Bangalore Palace, Bengaluru. Photo: YathinKumar11, CC BY-SA 4.0'],
+ ['Singapore', 'Marina Bay', 'Marina Bay, Singapore. Photo: Benh Lieu Song, CC BY-SA 4.0'],
+ ['Rice straw, after harvest', 'What Bio-D is made from', 'Rice straw drying after harvest, the raw material behind Bio-D. Photo: Masaki Ikeda, public domain'],
+ ['Malaysia', 'Petronas Twin Towers, Kuala Lumpur', 'Petronas Twin Towers, Kuala Lumpur, Malaysia. Photo: CEphoto, Uwe Aranas, CC BY-SA 3.0'],
+ ['Bengaluru, Karnataka', 'UB City at night', 'UB City at night, Bengaluru. Photo: Saad Faruque, CC BY 2.0'],
+ ['Bengaluru, Karnataka', 'Vidhana Soudha', 'Vidhana Soudha, Bengaluru. Photo: Moheen Reeyad, CC BY-SA 4.0'],
+ ['Bengaluru, Karnataka', 'The city skyline at night', 'Bengaluru skyline at night. Photo: Saad Faruque, CC BY-SA 2.0'],
+ ['Bengaluru, Karnataka', 'Lalbagh Glass House', 'Lalbagh Glass House, Bengaluru. Photo: PrasanthR, public domain'],
+ ['Karnataka', 'Sunrise at Nandi Hills', 'Sunrise over the clouds at Nandi Hills, Karnataka. Photo: Sri Chakra Pranav (edit: Unpetitprole), CC BY-SA 4.0']
+];
+const GAL = {
+  pl: PLACES.map((p, i) => ['pl' + i, p[2] + ', via Wikimedia Commons']),
+  sg: [['sg4', 'Team 25 on stage at the Grand Finals, Singapore'], ['sg5', 'ASEAN–China–India Youth Leadership Summit 2023, Singapore'], ['sg1', 'Gardens by the Bay with the team'], ['sg2', 'Team 25: five teammates, five countries'], ['sg3', 'Team 25 at the summit'], ['sgw1', 'Marina Bay, Singapore. Photo: Benh Lieu Song, CC BY-SA 4.0, via Wikimedia Commons'], ['sgw2', 'Supertree Grove, Gardens by the Bay. Photo: Mustang Joe, CC0, via Wikimedia Commons']],
+  my: [['my1', "Taylor's University Lakeside Campus. Photo: Md Shaifuzzaman Ayon, CC BY-SA 4.0, via Wikimedia Commons"], ['my2', 'Sunway University. Photo: Cmglee, CC BY-SA 4.0, via Wikimedia Commons']],
+  bd: [['bd1', 'Bio-D pitch: from agriculture to sustainable packaging'], ['bd2', 'Bio-D pitch: the solution'], ['bd3', 'Bio-D pitch: circular economy and SDG 12'], ['bd4', 'Bio-D pitch: the process'], ['bd5', 'Bio-D pitch: the Bio-D difference']]
+};
+
+const $ = s => document.querySelector(s);
+const S = N + 2;                         // title, ten chapters, Q&A
+const QA = S - 1;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============ the slide canvas (what the café screen shows) ============ */
+const SW = 1600, SH = 900;
+const sc = document.createElement('canvas'); sc.width = SW; sc.height = SH; const sx = sc.getContext('2d');
+const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; }));
+function wrap(x, text, maxW) { const words = text.split(' '); const lines = []; let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); return lines; }
+function cover(x, im, dx, dy, dw, dh) { const s = Math.max(dw / im.width, dh / im.height); const w = im.width * s, h = im.height * s; x.drawImage(im, dx + (dw - w) / 2, dy + (dh - h) / 2, w, h); }
+const strip = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+async function drawSlide(s) {
+  const x = sx; x.clearRect(0, 0, SW, SH); x.letterSpacing = '0px'; x.textAlign = 'left';
+  const marble = await load('img/marble.jpg');
+  x.fillStyle = '#FBFAF7'; x.fillRect(0, 0, SW, SH);
+  const bar = x.createLinearGradient(0, 0, SW, 0); bar.addColorStop(0, '#4EC6D4'); bar.addColorStop(.4, '#B6E6E9'); bar.addColorStop(.7, '#F2D9B7'); bar.addColorStop(1, '#C9A46A');
+  if (s === 0 || s === QA) {
+    if (marble) { x.globalAlpha = .9; cover(x, marble, 0, 0, SW, SH); x.globalAlpha = 1; }
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(0, 0, SW, SH);
+    x.textAlign = 'center'; x.fillStyle = '#C9A46A'; x.font = '700 26px Inter'; x.letterSpacing = '6px';
+    x.fillText(s ? 'Q & A' : 'A FOUNDER’S-OFFICE PITCH', SW / 2, 260); x.letterSpacing = '0px';
+    x.fillStyle = '#1E6E6F'; x.font = '600 128px Fraunces';
+    x.fillText(s ? 'Questions?' : 'Tusharika Sahu', SW / 2, 420);
+    x.font = 'italic 400 54px Fraunces'; x.fillStyle = '#C9A46A';
+    x.fillText(s ? 'Let’s talk.' : 'Depth before scale.', SW / 2, 510);
+    x.font = '500 30px Inter'; x.fillStyle = '#4F7F80';
+    x.fillText(s ? 'sahutusharika@gmail.com  ·  linkedin.com/in/sahutusharika' : 'Product & Founder’s Office  ·  0→1  ·  Sustainability founder', SW / 2, 610);
+    x.textAlign = 'left'; x.fillStyle = bar; x.fillRect(0, SH - 14, SW, 14); return;
+  }
+  const i = s - 1, c = CH[i], P = PLACES[i];
+  const ph = await load('img/pl' + i + '.jpg');
+  if (ph) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(0, 0, 820, SH, [0, 60, 60, 0]) : x.rect(0, 0, 820, SH); x.clip(); cover(x, ph, 0, 0, 820, SH); x.restore(); }
+  const fade = x.createLinearGradient(0, SH - 220, 0, SH); fade.addColorStop(0, 'rgba(10,30,30,0)'); fade.addColorStop(1, 'rgba(10,30,30,.6)');
+  x.fillStyle = fade; x.fillRect(0, SH - 220, 820, 220);
+  x.fillStyle = '#fff'; x.font = '600 34px Fraunces'; x.fillText(P[1], 48, SH - 76);
+  x.font = '500 24px Inter'; x.globalAlpha = .85; x.fillText(P[0], 48, SH - 40); x.globalAlpha = 1;
+  const L = 900, W = 620;
+  x.fillStyle = '#C9A46A'; x.font = '700 24px Inter';
+  x.fillText(String(i + 1).padStart(2, '0') + '  /  ' + String(N).padStart(2, '0'), L, 112);
+  x.fillStyle = '#1E6E6F'; x.font = '700 24px Inter'; x.fillText(strip(c.eyebrow).toUpperCase(), L, 162);
+  x.fillStyle = '#163F40'; x.font = '600 70px Fraunces';
+  let y = 262; for (const ln of wrap(x, c.title, W)) { x.fillText(ln, L, y); y += 80; }
+  x.fillStyle = '#4F7F80'; x.font = '500 30px Inter'; y += 14;
+  for (const ln of wrap(x, strip(c.role), W).slice(0, 3)) { x.fillText(ln, L, y); y += 42; }
+  const chips = [...c.html.matchAll(/<span class="chip[^"]*">(.*?)<\/span>/g)].map(m => strip(m[1])).slice(0, 3);
+  y += 26; x.font = '600 24px Inter';
+  let cx = L; for (const t of chips) { const w = x.measureText(t).width + 40; if (cx + w > L + W) { cx = L; y += 58; } x.strokeStyle = 'rgba(30,110,111,.35)'; x.lineWidth = 2; x.beginPath(); x.roundRect ? x.roundRect(cx, y - 32, w, 46, 23) : x.rect(cx, y - 32, w, 46); x.stroke(); x.fillStyle = '#1E6E6F'; x.fillText(t, cx + 20, y); cx += w + 12; }
+  x.fillStyle = '#9AB3B2'; x.font = '500 22px Inter'; x.fillText('Tusharika Sahu  ·  Depth before scale.', L, SH - 48);
+  x.fillStyle = bar; x.fillRect(820, SH - 14, SW - 820, 14);
+}
+
+/* ============ three.js café ============ */
+const renderer = new THREE.WebGLRenderer({ canvas: $('#world'), antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .92;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xeef4f2, 22, 40);
+const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80);
+const M = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .82, metalness: 0 }, o));
+const box = (w, h, d, mat, x, y, z, parent = scene, cast = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m; };
+const cyl = (rt, rb, h, mat, x, y, z, seg = 24, parent = scene) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+function ctex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
+
+scene.add(new THREE.HemisphereLight(0xf4fbfa, 0xc9b28c, .55));
+const sun = new THREE.DirectionalLight(0xfff1dc, 1.15); sun.position.set(-7, 9, 6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 8, bottom: -6, near: 1, far: 30 }); sun.shadow.bias = -.0004; sun.shadow.radius = 5; scene.add(sun);
+const fill = new THREE.PointLight(0xe6fbfa, .45, 14); fill.position.set(1, 3, 1.5); scene.add(fill);
+
+/* floor: light oak planks */
+const floorT = ctex(1024, 1024, (x, w, h) => { const cols = ['#d9c6a8', '#cfb998', '#e0cfb4', '#c8b291', '#d4c0a0']; for (let r = 0; r < 16; r++) { let o = (r * 173) % 300; for (let k = -1; k < 4; k++) { x.fillStyle = cols[(r * 3 + k + 5) % 5]; x.fillRect(o + k * 300, r * 64, 300, 64); x.fillStyle = 'rgba(90,60,30,.12)'; x.fillRect(o + k * 300, r * 64, 2, 64); } x.fillStyle = 'rgba(90,60,30,.14)'; x.fillRect(0, r * 64, w, 2); } });
+floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(3, 3);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 18), M(0xffffff, { map: floorT, roughness: .7 })); floor.rotation.x = -Math.PI / 2; floor.position.z = 4; floor.receiveShadow = true; scene.add(floor);
+
+/* back wall: pale plaster, oak rail, wainscot */
+const plaster = ctex(512, 512, (x, w, h) => { x.fillStyle = '#DCE8E4'; x.fillRect(0, 0, w, h); for (let k = 0; k < 2600; k++) { x.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '160,180,175'},${Math.random() * .06})`; const r = 1 + Math.random() * 6; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, r, 0, 7); x.fill(); } });
+plaster.wrapS = plaster.wrapT = THREE.RepeatWrapping; plaster.repeat.set(4, 1.5);
+box(26, 6.2, .2, M(0xffffff, { map: plaster, roughness: .95 }), 0, 3.1, -3.1, scene, false);
+box(26, 1.05, .08, M(0x9fc3bd), 0, .52, -2.96, scene, false);
+box(26, .06, .12, M(0xcdb48c, { roughness: .6 }), 0, 1.07, -2.94, scene, false);
+for (let k = -12; k <= 12; k += 1.2) box(.03, .9, .02, M(0x8fb6b0), k, .5, -2.91, scene, false);
+
+/* tall arched window on the left, with soft daylight */
+const winT = ctex(256, 512, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#cdeef0'); g.addColorStop(.7, '#eef8f4'); g.addColorStop(1, '#f6efe0'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(127,159,134,.55)'; for (let k = 0; k < 9; k++) { x.beginPath(); x.ellipse(Math.random() * w, h * .82 + Math.random() * 60, 40 + Math.random() * 40, 30 + Math.random() * 30, 0, 0, 7); x.fill(); } });
+(() => { const sh = new THREE.Shape(); sh.moveTo(-1, 0); sh.lineTo(-1, 2.2); sh.absarc(0, 2.2, 1, Math.PI, 0, true); sh.lineTo(1, 0); sh.lineTo(-1, 0);
+  const g = new THREE.ShapeGeometry(sh, 24); const uv = g.attributes.uv, p = g.attributes.position; for (let k = 0; k < uv.count; k++) uv.setXY(k, (p.getX(k) + 1) / 2, p.getY(k) / 3.2);
+  const w = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: winT, toneMapped: false })); w.position.set(-6.4, 1.3, -2.98); scene.add(w);
+  const fr = M(0xf7f5f0, { roughness: .5 }); const ring = new THREE.Mesh(new THREE.TorusGeometry(1, .06, 8, 40, Math.PI), fr); ring.position.set(-6.4, 3.5, -2.95); scene.add(ring);
+  box(.12, 2.2, .1, fr, -7.4, 2.4, -2.95); box(.12, 2.2, .1, fr, -5.4, 2.4, -2.95); box(2.12, .1, .14, fr, -6.4, 1.3, -2.92); box(.05, 3.2, .06, fr, -6.4, 2.6, -2.94); box(2, .05, .06, fr, -6.4, 2.6, -2.94); })();
+
+/* the presentation screen */
+const slideTex = new THREE.CanvasTexture(sc); slideTex.encoding = THREE.sRGBEncoding; slideTex.anisotropy = 8;
+const SCR = new THREE.Group(); SCR.position.set(.95, 2.35, -2.86); SCR.scale.setScalar(.86); scene.add(SCR);
+box(5.62, 3.3, .1, M(0x24302e, { roughness: .4 }), 0, 0, 0, SCR);
+const screenMat = new THREE.MeshBasicMaterial({ map: slideTex, toneMapped: false });
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 3.0375), screenMat); screen.position.z = .055; SCR.add(screen);
+box(.5, .05, .08, M(0x24302e), 0, -1.72, 0, SCR);
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 5), new THREE.MeshBasicMaterial({ map: ctex(128, 128, (x, w, h) => { const g = x.createRadialGradient(64, 64, 10, 64, 64, 64); g.addColorStop(0, 'rgba(230,251,250,.55)'); g.addColorStop(1, 'rgba(230,251,250,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false })); glow.position.z = -.06; SCR.add(glow);
+/* the pointer dot she uses */
+const dot = new THREE.Sprite(new THREE.SpriteMaterial({ map: ctex(64, 64, (x) => { const g = x.createRadialGradient(32, 32, 2, 32, 32, 30); g.addColorStop(0, 'rgba(78,198,212,1)'); g.addColorStop(.35, 'rgba(78,198,212,.6)'); g.addColorStop(1, 'rgba(78,198,212,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }), transparent: true, depthWrite: false, toneMapped: false })); dot.scale.set(.22, .22, 1); dot.position.set(0, 0, .07); SCR.add(dot);
+
+/* shelf, plants, ceramics on the right */
+const oak = M(0xdcc7a8, { roughness: .6 }), ink = M(0x24302e, { roughness: .5 }), cer = M(0xf4efe6, { roughness: .45 }), sage = [M(0x7f9f86), M(0x6a8a72), M(0x94b29b)];
+box(2.4, .08, .4, oak, 5.6, 2.2, -2.8); box(2.4, .08, .4, oak, 5.6, 1.5, -2.8);
+[[4.8, 2.36], [5.3, 2.32], [6.2, 2.34], [5.0, 1.62], [5.9, 1.64]].forEach(([x, y], k) => cyl(.1 + k % 2 * .04, .08, .24 + k % 3 * .06, k % 2 ? cer : M(0xC9A46A, { metalness: .3, roughness: .4 }), x, y + .02, -2.78, 20));
+function plant(x, z, s = 1) { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); scene.add(g); cyl(.32, .24, .6, cer, 0, .3, 0, 24, g);
+  for (let k = 0; k < 14; k++) { const l = new THREE.Mesh(new THREE.SphereGeometry(.22, 10, 8), sage[k % 3]); const a = k * 2.4, r = .1 + (k % 4) * .08; l.position.set(Math.cos(a) * r, .75 + k * .07, Math.sin(a) * r); l.scale.set(1, 1.7, .5); l.rotation.set(Math.sin(k) * .6, a, Math.cos(k) * .5); l.castShadow = true; g.add(l); } return g; }
+plant(-4.9, -2.3, 1.15); plant(7.2, -2.2, 1.3); plant(-7.6, .4, 1.4);
+
+/* pendant lamps */
+[-2.4, 3.9].forEach(x => { cyl(.006, .006, 1.6, ink, x, 5.4, 2.4, 6); const sh = new THREE.Mesh(new THREE.SphereGeometry(.32, 24, 12, 0, 6.3, 0, Math.PI / 2), M(0xf4efe6, { side: THREE.DoubleSide, roughness: .5 })); sh.position.set(x, 4.55, 2.4); scene.add(sh);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff1d6 })); bulb.position.set(x, 4.5, 2.4); scene.add(bulb); });
+
+/* her: the painted portrait, standing beside the screen */
+const her = new THREE.Group(); her.position.set(-7.6, 0, .05); her.scale.setScalar(1.08); scene.add(her);
+const body = new THREE.Group(); her.add(body);
+/* three painted poses; each plane is anchored at her hips so switching poses doesn't jump */
+const HH = 1.86, POSE = {}, TL = new THREE.TextureLoader();
+[['present', 608, .31], ['walk1', 597, .463], ['walk2', 593, .458]].forEach(([n, w, ax]) => {
+  const pw = HH * w / 1200, g = new THREE.PlaneGeometry(pw, HH); g.translate((.5 - ax) * pw, HH / 2, 0);
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .03, depthWrite: false, toneMapped: false, opacity: 0 });
+  const m = new THREE.Mesh(g, mat); m.renderOrder = 2; body.add(m); POSE[n] = { m, w: 0 };
+  TL.load('img/pose-' + n + '.webp', tx => { tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 8; mat.map = tx; mat.needsUpdate = true; }); });
+/* where she stands: two spots left of the screen; she strolls between them as slides change */
+const SPOTS = [-3.25, -2.45]; let spot = 0, goalX = SPOTS[0], walking = false, stepPh = 0, face = 1, entered = false;
+function strollTo(x) { goalX = x; walking = Math.abs(her.position.x - x) > .02; }
+const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .5), new THREE.MeshBasicMaterial({ map: ctex(128, 64, (x) => { const g = x.createRadialGradient(64, 32, 4, 64, 32, 60); g.addColorStop(0, 'rgba(30,60,60,.42)'); g.addColorStop(1, 'rgba(30,60,60,0)'); x.setTransform(1, 0, 0, .5, 0, 16); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false }));
+blob.rotation.x = -Math.PI / 2; blob.position.set(.05, .01, .05); her.add(blob);
+
+/* the investors' table, seen from behind them */
+const TBL = new THREE.Group(); TBL.position.set(.7, 0, 2.6); scene.add(TBL);
+const walnut = M(0xb48c62, { roughness: .55 }); box(6.4, .08, 1.15, walnut, 0, .76, 0, TBL); [[-3, -.45], [3, -.45], [-3, .45], [3, .45]].forEach(([x, z]) => box(.08, .74, .08, ink, x, .37, z, TBL));
+const steam = [];
+function cup(x, z) { cyl(.07, .055, .13, cer, x, .87, z, 20, TBL); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ctex(64, 128, (c) => { const g = c.createLinearGradient(0, 128, 0, 0); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(32, 64, 14, 60, 0, 0, 7); c.fill(); }), transparent: true, depthWrite: false })); s.scale.set(.12, .3, 1); s.position.set(x, 1.1, z); TBL.add(s); steam.push(s); }
+cup(-1.9, -.1); cup(.35, .05); cup(2.55, -.15);
+(() => { const lid = box(.62, .4, .02, M(0xe9e2d5, { roughness: .4 }), -.6, .99, -.05, TBL); lid.rotation.x = -.22; box(.62, .02, .42, M(0xd6cfc2), -.6, .81, .12, TBL); box(.3, .015, .4, M(0xf3f0ea), 1.4, .81, .1, TBL); })();
+const people = [];
+function investor(x, top, hairC, hairStyle) { const g = new THREE.Group(); g.position.set(x, 0, 3.55); g.rotation.y = Math.PI + (x > 1 ? -.08 : .08); scene.add(g);
+  const uph = M(0x1e6e6f, { roughness: .9 }); box(.56, .07, .5, uph, 0, .46, 0, g); box(.5, .42, .06, uph, 0, .78, -.26, g); box(.04, .5, .04, ink, -.26, .72, -.27, g); box(.04, .5, .04, ink, .26, .72, -.27, g); [[-.24, -.2], [.24, -.2], [-.24, .2], [.24, .2]].forEach(([a, b]) => box(.04, .46, .04, ink, a, .23, b, g));
+  const tm = M(top, { roughness: .9 }); const t = cyl(.21, .25, .62, tm, 0, .82, .02, 20, g); t.scale.z = .72;
+  const sh = new THREE.Mesh(new THREE.SphereGeometry(.25, 20, 12, 0, 6.3, 0, Math.PI / 2), tm); sh.scale.set(1.12, .45, .78); sh.position.set(0, 1.12, .02); sh.castShadow = true; g.add(sh);
+  const head = new THREE.Group(); head.position.set(0, 1.27, .02); g.add(head); cyl(.06, .07, .12, M(0xb5806c), 0, 0, 0, 12, head);
+  const hm = M(hairC, { roughness: .45 }); const hd = new THREE.Mesh(new THREE.SphereGeometry(.135, 20, 16), M(0xb5806c)); hd.position.y = .17; head.add(hd);
+  const hr = new THREE.Mesh(new THREE.SphereGeometry(.145, 20, 16), hm); hr.position.set(0, .19, -.012); hr.scale.set(1, 1, 1); head.add(hr);
+  if (hairStyle === 'bun') { const b = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 10), hm); b.position.set(0, .3, -.1); head.add(b); }
+  if (hairStyle === 'long') { const l = cyl(.12, .14, .32, hm, 0, .02, -.06, 16, head); l.scale.z = .6; }
+  people.push(head); return g; }
+investor(-1.3, 0x243446, 0x0f0b09, 'short'); investor(.75, 0xa27a4f, 0x15100d, 'bun'); investor(2.85, 0x6f777d, 0x2a2523, 'long');
+
+/* ============ framing: keep screen + her inside the free part of the window ============ */
+const TARGET = new THREE.Vector3(-.1, 1.85, -1.8), BOXW = 8.6, BOXH = 3.7, DIR = new THREE.Vector3(.04, .2, 1).normalize();
+let W = 1, H = 1, availW = 1, availH = 1, baseDist = 12, mx = 0, my = 0;
+function resize() { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); camera.aspect = W / H;
+  const phone = matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches; const nb = $('#notes').getBoundingClientRect();
+  availW = phone ? W : W - (nb.width + 32); availH = phone ? H - (nb.height + 16) - 54 : H - 40;
+  const tf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  TARGET.x = phone ? -.3 : -.25; const bw = phone ? 7.9 : BOXW; baseDist = Math.max(BOXH * H / (2 * tf * availH), bw * H / (2 * tf * availW)) + (phone ? .4 : 1.2);
+  const offX = (W - availW) / 2, offY = phone ? (H - availH) / 2 - 27 : 0;
+  camera.setViewOffset(W, H, offX, offY, W, H); camera.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+/* ============ slides ============ */
+let cur = -1, swapAt = 0, swapTo = 0, dotFrom = new THREE.Vector2(), dotTo = new THREE.Vector2(), dotT = 1;
+const dotsEl = $('#dots');
+for (let k = 0; k < S; k++) { const b = document.createElement('button'); b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Slide ' + (k + 1) + ': ' + (k === 0 ? 'Title' : k === QA ? 'Questions' : CH[k - 1].nav)); b.onclick = () => go(k); dotsEl.appendChild(b); }
+const GALH = { sg: 'sg', bd: 'bd', my: 'my' };
+function notesFor(s) {
+  if (s === 0) return { eb: 'The pitch', t: 'Tusharika Sahu', role: "Product & Founder's Office · 0→1 for early-stage startups · Sustainability founder",
+    html: `<p>I turn messy problems into shipped products, signed partnerships and programs that run on time.</p><p>Here is how I got here, in ten slides: two degrees, a climate venture, a government startup program, a logistics startup, and the founders I mentor now.</p><div class="chips"><span class="chip">Bengaluru, India</span><span class="chip gold">Depth before scale</span></div>`, credit: '' };
+  if (s === QA) return { eb: 'Q & A', t: 'Questions? Let’s talk.', role: 'Open to product, founder’s-office and sustainability roles',
+    html: `<p>Thank you for sitting through the pitch. If any slide raised a question, I would love to answer it over a coffee.</p><div class="cta"><a class="btn primary" href="mailto:sahutusharika@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/sahutusharika" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="resume.pdf" download>Resume</a><a class="btn" href="founder-chai.html" target="_top">Founder Chai</a></div><div class="cta"><button class="btn" id="again">Watch it again</button><a class="btn" href="index.html#desk" target="_top">Back to my laptop</a></div>`, credit: '' };
+  const c = CH[s - 1]; return { eb: c.eyebrow, t: c.title, role: c.role, html: c.html, credit: 'Slide photo: ' + PLACES[s - 1][2] + ', via Wikimedia Commons.' };
+}
+function fillGal(root) { root.querySelectorAll('[data-gal]').forEach(el => (GAL[el.dataset.gal] || []).forEach(([f, c], i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Open photo: ' + c); b.innerHTML = `<img src="img/${f}_t.jpg" alt="" loading="lazy">`; b.onclick = () => openLb(el.dataset.gal, i); el.appendChild(b); })); }
+function go(s) { s = Math.max(0, Math.min(S - 1, s)); if (s === cur) return; const first = cur < 0; cur = s;
+  const n = notesFor(s); $('#eb').textContent = n.eb; $('#ttl').textContent = n.t; $('#role').textContent = n.role; $('#body').innerHTML = n.html; $('#credit').textContent = n.credit; fillGal($('#body')); $('#scroll').scrollTop = 0;
+  const ag = $('#again'); if (ag) ag.onclick = () => go(0);
+  [...dotsEl.children].forEach((b, k) => { b.classList.toggle('on', k === s); b.setAttribute('aria-selected', k === s); });
+  $('#count').textContent = String(s + 1).padStart(2, '0') + ' / ' + S; $('#prev').disabled = s === 0; $('#next').disabled = s === S - 1;
+  $('#nextTx').textContent = s === 0 ? 'Begin' : s === QA - 1 ? 'Q & A' : 'Next';
+  history.replaceState(null, '', location.pathname + (s > 0 && s < QA ? '?c=' + (s - 1) : '') + (/[?&]in=1/.test(location.search) ? (s > 0 && s < QA ? '&in=1' : '?in=1') : ''));
+  swapTo = s; swapAt = performance.now(); swapped = first;
+  if (entered && !first) { spot = 1 - spot; strollTo(SPOTS[spot]); }
+  if (first) drawSlide(s).then(() => { slideTex.needsUpdate = true; });
+  // the pointer moves to the slide's title
+  dotFrom.copy(dotTo); dotTo.set(s === 0 || s === QA ? (Math.random() - .5) * .8 : .25 + Math.random() * .5, s === 0 || s === QA ? .2 : .55 - Math.random() * .3); dotT = 0; }
+$('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
+addEventListener('keydown', e => { if ($('#lb').classList.contains('show')) { if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') openLb(lbSet, lbI + 1); if (e.key === 'ArrowLeft') openLb(lbSet, lbI - 1); return; }
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key) && !e.target.closest('button,a')) { e.preventDefault(); go(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); } });
+let tx0 = null; const cv = $('#world');
+cv.addEventListener('touchstart', e => { tx0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+cv.addEventListener('touchend', e => { if (!tx0) return; const dx = e.changedTouches[0].clientX - tx0[0], dy = e.changedTouches[0].clientY - tx0[1]; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1)); tx0 = null; });
+cv.addEventListener('click', e => { if (!$('#intro').classList.contains('gone')) return; const r = cv.getBoundingClientRect(); if (e.clientX - r.left > availW * .5) go(cur + 1); });
+
+/* lightbox */
+const lb = $('#lb'), lbImg = $('#lb img'), lbCap = $('#lbcap'); let lbSet = 'sg', lbI = 0;
+function openLb(set, i) { lbSet = set; const g = GAL[set]; lbI = (i + g.length) % g.length; lbImg.src = 'img/' + g[lbI][0] + '.jpg'; lbImg.alt = g[lbI][1]; lbCap.textContent = g[lbI][1] + '  ·  ' + (lbI + 1) + ' / ' + g.length; lb.classList.add('show'); }
+const closeLb = () => lb.classList.remove('show');
+lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.x')) closeLb(); else if (e.target.closest('.prev')) openLb(lbSet, lbI - 1); else if (e.target.closest('.next')) openLb(lbSet, lbI + 1); });
+
+/* ============ loop ============ */
+const clock = new THREE.Clock(); let swapped = true;
+const sst = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+const camPos = new THREE.Vector3(), look = new THREE.Vector3();
+function frame() {
+  const t = clock.getElapsedTime(), now = performance.now();
+  // slide change: dim the screen, swap the slide at the darkest moment, light it back up
+  const k = (now - swapAt) / 520;
+  if (!swapped && k >= .5) { swapped = true; drawSlide(swapTo).then(() => { slideTex.needsUpdate = true; }); }
+  if (k < 1) { const d = k < .5 ? k * 2 : (1 - k) * 2; screenMat.color.setScalar(1 - d * .85); } else screenMat.color.setScalar(1);
+  dotT = Math.min(1, dotT + .02); const e = sst(dotT); dot.position.x = THREE.MathUtils.lerp(dotFrom.x, dotTo.x, e) * 2.6 + Math.sin(t * 1.7) * .02; dot.position.y = THREE.MathUtils.lerp(dotFrom.y, dotTo.y, e) * 1.4 + Math.cos(t * 1.3) * .02;
+  dot.material.opacity = .55 + Math.sin(t * 3) * .2;
+  // her motion: an unhurried walk (two strides, soft bob and sway), then a warm presenting stance that breathes and shifts weight
+  const dt = Math.min(.05, t - (frame.lt || t)); frame.lt = t;
+  const dx = goalX - her.position.x;
+  if (walking) { const v = .95 * dt * (reduce ? 3 : 1); if (Math.abs(dx) <= v) { her.position.x = goalX; walking = false; } else { her.position.x += Math.sign(dx) * v; face = Math.sign(dx); } stepPh += dt * 1.85; }
+  const want = walking ? (stepPh % 1 < .5 ? 'walk1' : 'walk2') : 'present';
+  for (const n in POSE) { const p = POSE[n]; const tgt = n === want ? 1 : 0; p.w += (tgt - p.w) * Math.min(1, dt * (walking ? 18 : 7)); p.m.material.opacity = p.w; p.m.visible = p.w > .01; }
+  const sc = walking ? face : 1; body.scale.x += (sc - body.scale.x) * Math.min(1, dt * 10);
+  if (walking) { const s = Math.sin(stepPh * Math.PI * 2); body.position.y = Math.abs(Math.sin(stepPh * Math.PI * 2)) * .028; body.rotation.z = s * .012; body.scale.y = 1 - Math.abs(s) * .006; }
+  else { body.position.y += (0 - body.position.y) * .1; body.rotation.z = Math.sin(t * .55) * .01 + Math.sin(t * 1.3) * .003; body.scale.y = 1 + Math.sin(t * 1.6) * .005; body.position.x = Math.sin(t * .55) * .02; }
+  blob.position.x = body.position.x;
+  people.forEach((h, i) => { h.rotation.x = Math.max(0, Math.sin(t * .7 + i * 2.1)) ** 8 * .14; h.rotation.y = Math.sin(t * .23 + i) * .12; });
+  steam.forEach((s, i) => { const p = (t * .35 + i * .33) % 1; s.position.y = 1.0 + p * .3; s.material.opacity = Math.sin(p * Math.PI) * .7; });
+  const d = baseDist * (reduce ? 1 : 1 + Math.sin(t * .15) * .01);
+  camPos.copy(DIR).multiplyScalar(d).add(TARGET); if (!reduce) { camPos.x += mx * .7; camPos.y -= my * .35; }
+  camera.position.lerp(camPos, .06); look.copy(TARGET); camera.lookAt(look);
+  her.rotation.y = Math.atan2(camera.position.x - her.position.x, camera.position.z - her.position.z) * .85;
+  renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+
+/* ============ start ============ */
+const qs = new URLSearchParams(location.search);
+const startAt = qs.has('c') ? Math.min(N, Math.max(0, +qs.get('c'))) + 1 : 0;
+resize(); camera.position.copy(DIR).multiplyScalar(baseDist).add(TARGET);
+document.fonts && document.fonts.load('600 70px Fraunces').then(() => document.fonts.load('italic 400 54px Fraunces')).then(() => document.fonts.load('600 24px Inter')).then(() => drawSlide(cur).then(() => { slideTex.needsUpdate = true; }));
+go(startAt); frame();
+const hideIntro = () => { $('#intro').classList.add('gone'); if (!entered) { entered = true; setTimeout(() => strollTo(SPOTS[spot]), reduce ? 0 : 450); } };
+if (qs.get('in') === '1' || qs.has('c')) { $('#intro').style.transition = 'none'; hideIntro(); } else $('#go').onclick = () => { hideIntro(); if (cur === 0) go(1); };
+window.go = go;
+</script>
+</body>
+</html>
