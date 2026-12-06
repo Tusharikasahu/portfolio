@@ -506,11 +506,19 @@ const WK = new THREE.Group(); WK.visible = false; world.add(WK); const WB = new 
 const WH = 2.0, WPOSE = {}, W_A = new THREE.Vector3(-1.9, 0, 2.7), W_B = new THREE.Vector3(0.05, 0, -1.85), W_END = 3.6;
 /* the walk: each trouser leg swings from the hip in the vertex shader, so the legs really pass each other */
 const LEG = { value: 0 };
-function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) };
-  sh.vertexShader = 'uniform float uTh;\nuniform vec2 uPiv;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
+function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
+  sh.vertexShader = 'uniform float uTh;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
   float kk = 1.0 - smoothstep(.29, .49, uv.y); float sd = smoothstep(-.035, .035, uv.x - .445);
   float an = mix(uTh, -uTh, sd) * kk; vec2 pp = transformed.xy - uPiv; float cs = cos(an), sn = sin(an);
-  transformed.xy = uPiv + vec2(cs * pp.x - sn * pp.y, sn * pp.x + cs * pp.y);`); }; }
+  transformed.xy = uPiv + vec2(cs * pp.x - sn * pp.y, sn * pp.x + cs * pp.y);
+  float aa = (uTh - .05) * .85; float yy = (1.0 - uv.y) * 1200.0;
+  float xb = (190.0 - (yy - 380.0) * .26) / 597.0;
+  float wl = (1.0 - smoothstep(xb - .02, xb + .01, uv.x)) * smoothstep(.40, .43, uv.y) * (1.0 - smoothstep(.70, .73, uv.y));
+  wl *= smoothstep(.03, .2, distance(transformed.xy, uSL));
+  float wr = smoothstep(.635, .675, uv.x) * smoothstep(.45, .49, uv.y) * (1.0 - smoothstep(.79, .83, uv.y));
+  wr *= smoothstep(.03, .2, distance(transformed.xy, uSR));
+  vec2 ql = transformed.xy - uSL; float al = aa * wl; transformed.xy = mix(transformed.xy, uSL + vec2(cos(al) * ql.x - sin(al) * ql.y, sin(al) * ql.x + cos(al) * ql.y), step(.001, wl));
+  vec2 qr = transformed.xy - uSR; float ar = -aa * wr; transformed.xy = mix(transformed.xy, uSR + vec2(cos(ar) * qr.x - sin(ar) * qr.y, sin(ar) * qr.x + cos(ar) * qr.y), step(.001, wr));`); }; }
 [['present', 608, .31], ['walk1', 597, .463]].forEach(([n, w, ax]) => { const pw = WH * w / 1200, g = new THREE.PlaneGeometry(pw, WH, n === 'walk1' ? 24 : 1, n === 'walk1' ? 60 : 1); g.translate((.5 - ax) * pw, WH / 2, 0);
   const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .03, depthWrite: false, opacity: 0 }); if (n === 'walk1') legRig(mat, pw, WH, ax); const m = new THREE.Mesh(g, mat); m.renderOrder = 3; WB.add(m); WPOSE[n] = { m, w: 0 };
   new THREE.TextureLoader().load('img/pose-' + n + '.webp', tx => { tx.encoding = THREE.sRGBEncoding; mat.map = tx; mat.needsUpdate = true; }); });
