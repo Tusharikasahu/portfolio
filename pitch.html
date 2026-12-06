@@ -349,12 +349,16 @@ const body = new THREE.Group(); her.add(body);
 /* three painted poses; each plane is anchored at her hips so switching poses doesn't jump */
 const HH = 1.86, POSE = {}, TL = new THREE.TextureLoader();
 /* the walk: each trouser leg swings from the hip in the vertex shader, so the legs really pass each other */
-const LEG = { value: 0 };
-function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
-  sh.vertexShader = 'uniform float uTh;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
+const LEG = { value: 0 }; const HAIR = { value: 0 };
+function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uHr = HAIR; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
+  sh.vertexShader = 'uniform float uTh;\nuniform float uHr;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
   float kk = 1.0 - smoothstep(.29, .49, uv.y); float sd = smoothstep(-.035, .035, uv.x - .445);
   float an = mix(uTh, -uTh, sd) * kk; vec2 pp = transformed.xy - uPiv; float cs = cos(an), sn = sin(an);
   transformed.xy = uPiv + vec2(cs * pp.x - sn * pp.y, sn * pp.x + cs * pp.y);
+  float hw = (1.0 - smoothstep(.30, .37, uv.x)) * smoothstep(.70, .75, uv.y) * smoothstep(.97, .80, uv.y);
+  hw *= .55 + .45 * (1.0 - smoothstep(.10, .32, uv.x));
+  transformed.x += ${(h * .016).toFixed(4)} * hw * sin(uHr + (.97 - uv.y) * 9.0);
+  transformed.y += ${(h * .004).toFixed(4)} * hw * cos(uHr * 2.0);
   float aa = (uTh - .05) * .85; float yy = (1.0 - uv.y) * 1200.0;
   float xb = (190.0 - (yy - 380.0) * .26) / 597.0;
   float wl = (1.0 - smoothstep(xb - .02, xb + .01, uv.x)) * smoothstep(.40, .43, uv.y) * (1.0 - smoothstep(.70, .73, uv.y));
@@ -463,7 +467,7 @@ function frame() {
   const dt = Math.min(.05, t - (frame.lt || t)); frame.lt = t;
   const dx = goalX - her.position.x;
   if (walking) { const v = .95 * dt * (reduce ? 3 : 1); if (Math.abs(dx) <= v) { her.position.x = goalX; walking = false; } else { her.position.x += Math.sign(dx) * v; face = Math.sign(dx); } stepPh += dt * .95; }
-  const want = walking ? 'walk1' : 'present'; const pass = Math.abs(Math.sin(stepPh * Math.PI * 2)); LEG.value += ((walking ? -.1 + .3 * pass : 0) - LEG.value) * Math.min(1, dt * (walking ? 30 : 8));
+  const want = walking ? 'walk1' : 'present'; const pass = Math.abs(Math.sin(stepPh * Math.PI * 2)); LEG.value += ((walking ? -.1 + .3 * pass : 0) - LEG.value) * Math.min(1, dt * (walking ? 30 : 8)); HAIR.value = stepPh * Math.PI * 4 - 1.1;
   for (const n in POSE) { const p = POSE[n]; const tgt = n === want ? 1 : 0; p.w += (tgt - p.w) * Math.min(1, dt * (walking ? 18 : 7)); p.m.material.opacity = p.w; p.m.visible = p.w > .01; }
   const sc = walking ? face : 1; body.scale.x += (sc - body.scale.x) * Math.min(1, dt * 10);
   if (walking) { const s = Math.sin(stepPh * Math.PI * 2); body.position.y = Math.abs(Math.sin(stepPh * Math.PI * 2)) * .028; body.rotation.z = s * .012; body.scale.y = 1 - Math.abs(s) * .006; }
