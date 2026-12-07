@@ -417,6 +417,7 @@ function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl
   { float hy = ${(h * .55).toFixed(4)}; float lw = smoothstep(.5, .64, uv.y); float dy = max(0.0, transformed.y - hy);
     float la = uLn * lw; transformed.z += sin(la) * dy; transformed.y = mix(transformed.y, hy + dy * cos(la), step(hy, transformed.y)); }`);
   sh.fragmentShader = 'uniform vec2 uEy;\nuniform float uCk;\nuniform float uBl;\nuniform float uSm;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
+#ifdef USE_MAP
   vec2 fuv = vUv;
   { vec2 mc = vec2(.309, .897), mr = vec2(.05, .014); vec2 q = (vUv - mc) / mr; float mw = (1.0 - smoothstep(.7, 1.0, length(q)));
     fuv.y -= uSm * .002 * mw * (.35 + .65 * q.x * q.x); fuv.x -= uSm * .0035 * mw * q.x; }
@@ -444,7 +445,10 @@ function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl
     }
   }
   texelColor = mapTexelToLinear(texelColor);
-  diffuseColor *= texelColor;`); }; }
+  diffuseColor *= texelColor;
+#else
+#include <map_fragment>
+#endif`); }; }
 
 function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uAr = ARM; sh.uniforms.uHr = HAIR; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
   sh.vertexShader = 'uniform float uTh;\nuniform float uAr;\nuniform float uHr;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
@@ -475,11 +479,11 @@ const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .5), new THREE.MeshBasi
 blob.rotation.x = -Math.PI / 2; blob.position.set(.05, .01, .05); her.add(blob);
 
 /* the investors' table, seen from behind them */
-const TBL = new THREE.Group(); TBL.position.set(.7, 0, 2.6); scene.add(TBL);
-const walnut = M(0xb48c62, { roughness: .55 }); box(6.4, .08, 1.15, walnut, 0, .76, 0, TBL); [[-3, -.45], [3, -.45], [-3, .45], [3, .45]].forEach(([x, z]) => box(.08, .74, .08, ink, x, .37, z, TBL));
+const TBL = new THREE.Group(); TBL.position.set(.15, 0, 2.6); scene.add(TBL);
+const walnut = M(0xb48c62, { roughness: .55 }); box(5.8, .08, 1.15, walnut, 0, .76, 0, TBL); [[-2.7, -.45], [2.7, -.45], [-2.7, .45], [2.7, .45]].forEach(([x, z]) => box(.08, .74, .08, ink, x, .37, z, TBL));
 const steam = [];
 function cup(x, z) { cyl(.07, .055, .13, cer, x, .87, z, 20, TBL); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ctex(64, 128, (c) => { const g = c.createLinearGradient(0, 128, 0, 0); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(32, 64, 14, 60, 0, 0, 7); c.fill(); }), transparent: true, depthWrite: false })); s.scale.set(.12, .3, 1); s.position.set(x, 1.1, z); TBL.add(s); steam.push(s); }
-cup(-1.9, -.1); cup(.35, .05); cup(2.55, -.15);
+cup(-1.8, -.1); cup(.3, .05); cup(2.2, -.15);
 (() => { const lid = box(.62, .4, .02, M(0xe9e2d5, { roughness: .4 }), -.6, .99, -.05, TBL); lid.rotation.x = -.22; box(.62, .02, .42, M(0xd6cfc2), -.6, .81, .12, TBL); box(.3, .015, .4, M(0xf3f0ea), 1.4, .81, .1, TBL); })();
 const people = [];
 function investor(x, top, hairC, hairStyle) { const g = new THREE.Group(); g.position.set(x, 0, 3.55); g.rotation.y = Math.PI + (x > 1 ? -.08 : .08); scene.add(g);
@@ -492,7 +496,7 @@ function investor(x, top, hairC, hairStyle) { const g = new THREE.Group(); g.pos
   if (hairStyle === 'bun') { const b = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 10), hm); b.position.set(0, .3, -.1); head.add(b); }
   if (hairStyle === 'long') { const l = cyl(.12, .14, .32, hm, 0, .02, -.06, 16, head); l.scale.z = .6; }
   people.push(head); return g; }
-investor(-1.3, 0x243446, 0x0f0b09, 'short'); investor(.75, 0xa27a4f, 0x15100d, 'bun'); investor(2.85, 0x6f777d, 0x2a2523, 'long');
+investor(-1.75, 0x243446, 0x0f0b09, 'short'); investor(.15, 0xa27a4f, 0x15100d, 'bun'); investor(2.05, 0x6f777d, 0x2a2523, 'long');
 
 /* ============ framing: keep screen + her inside the free part of the window ============ */
 const TARGET = new THREE.Vector3(-.1, 1.85, -1.8), BOXW = 8.6, BOXH = 3.7, DIR = new THREE.Vector3(.04, .2, 1).normalize();
