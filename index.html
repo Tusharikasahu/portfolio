@@ -505,7 +505,7 @@ world.add(guide); guide.scale.setScalar(1); act(guide, 'guide'); guide.visible =
 const WK = new THREE.Group(); WK.visible = false; world.add(WK); const WB = new THREE.Group(); WK.add(WB); WK.rotation.y = Math.PI / 4;
 const WH = 2.0, WPOSE = {}, W_A = new THREE.Vector3(-1.9, 0, 2.7), W_B = new THREE.Vector3(0.05, 0, -1.85), W_END = 5.2; let wPh = 0; const wPrev = new THREE.Vector3(), W_AX = new THREE.Vector3(Math.SQRT1_2, 0, -Math.SQRT1_2);
 /* the walk: each trouser leg swings from the hip in the vertex shader, so the legs really pass each other */
-const LEG = { value: 0 }; const HAIR = { value: 0 };
+const LEG = { value: 0 }, ARM = { value: 0 }; const HAIR = { value: 0 };
 // blink + warm smile on the presenting pose: eyelids drawn from the skin just above each eye, smile lifts the mouth corners and softly squints the eyes
 
 // presenting hand: a slow open-palm drift, plus a gesture every few seconds (offer the slide, beat for emphasis, explain toward the room)
@@ -514,9 +514,11 @@ const GESTS = [[1.6, k => [.16 * Math.sin(k * Math.PI), .10 * Math.sin(k * Math.
   [1.3, k => [.04 * Math.sin(k * Math.PI), .13 * Math.max(0, Math.sin(k * Math.PI * 2)) ** .8 * (1 - .3 * k), .08 * Math.sin(k * Math.PI * 2)]],
   [2.1, k => [-.05 * Math.sin(k * Math.PI), .22 * Math.sin(k * Math.PI) ** .7, .12 * Math.sin(k * Math.PI)]]];
 function gestTick(t, busy, kick) {
-  if (busy) { gNext = Math.max(gNext, t + .6); } else if (kick || t > gNext) { gT = t; gKind = kick ? 0 : (gKind + 1 + (Math.random() * 2 | 0)) % 3; gNext = t + GESTS[gKind][0] + 1.4 + Math.random() * 2.4; }
+  if (busy) { gNext = Math.max(gNext, t + .6); } else if (kick || t > gNext) { gT = t; gKind = kick ? 0 : (gKind + 1 + (Math.random() * 2 | 0)) % 3; gNext = t + GESTS[gKind][0] + 3 + Math.random() * 3; }
   const g = GESTS[gKind], k = (t - gT) / g[0], v = k >= 0 && k <= 1 ? g[1](k) : [0, 0, 0];
-  GEST.value.set(.03 * Math.sin(t * .9) + v[0], .025 * Math.sin(t * 1.3 + 1) + v[1], .04 * Math.sin(t * 1.1 + 2) + v[2]);
+  const te = THREE.MathUtils.smoothstep(Math.sin(t * .37) + Math.sin(t * .23 + 2) * .8, -.9, -.2);
+  const bt = (Math.max(0, Math.sin(t * 4.3)) ** 3 * .6 + Math.max(0, Math.sin(t * 2.9 + 1.3)) ** 4 * .4) * te;
+  GEST.value.set(.03 * Math.sin(t * .9) + .02 * bt + v[0], .025 * Math.sin(t * 1.3 + 1) + .07 * bt + .015 * Math.sin(t * 3.1) * te + v[1], .04 * Math.sin(t * 1.1 + 2) + .1 * bt + .03 * Math.sin(t * 6.1) * te + v[2]);
 }
 let wasWalking = false;
 const LEAN = { value: 0 };
@@ -588,8 +590,8 @@ function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl
   texelColor = mapTexelToLinear(texelColor);
   diffuseColor *= texelColor;`); }; }
 
-function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uHr = HAIR; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
-  sh.vertexShader = 'uniform float uTh;\nuniform float uHr;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
+function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uAr = ARM; sh.uniforms.uHr = HAIR; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
+  sh.vertexShader = 'uniform float uTh;\nuniform float uAr;\nuniform float uHr;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
   float kk = 1.0 - smoothstep(.29, .49, uv.y); float sd = smoothstep(-.035, .035, uv.x - .445);
   float an = mix(uTh, -uTh, sd) * kk; vec2 pp = transformed.xy - uPiv; float cs = cos(an), sn = sin(an);
   transformed.xy = uPiv + vec2(cs * pp.x - sn * pp.y, sn * pp.x + cs * pp.y);
@@ -597,7 +599,7 @@ function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh 
   hw *= .55 + .45 * (1.0 - smoothstep(.10, .32, uv.x));
   transformed.x += ${(h * .016).toFixed(4)} * hw * sin(uHr + (.97 - uv.y) * 9.0);
   transformed.y += ${(h * .004).toFixed(4)} * hw * cos(uHr * 2.0);
-  float aa = (uTh - .05) * .85; float yy = (1.0 - uv.y) * 1200.0;
+  float aa = uAr; float yy = (1.0 - uv.y) * 1200.0;
   float xb = (190.0 - (yy - 380.0) * .26) / 597.0;
   float wl = (1.0 - smoothstep(xb - .02, xb + .01, uv.x)) * smoothstep(.40, .43, uv.y) * (1.0 - smoothstep(.70, .73, uv.y));
   wl *= smoothstep(.03, .2, distance(transformed.xy, uSL));
@@ -655,7 +657,7 @@ $('#start').onclick = () => goInside(-1);
 
 /* fit the room into the window; the zoom narrows the same frame onto the laptop screen */
 const corners = []; for (const x of [-4.1, 3.9]) for (const y of [-0.75, 3.95]) for (const z of [-3.5, 2.3]) corners.push(new THREE.Vector3(x, y, z));
-const cvv = new THREE.Vector3(), base = { u: 1, fx: 0, fy: 0 };
+const cvv = new THREE.Vector3(), fvv = new THREE.Vector3(), base = { u: 1, fx: 0, fy: 0 }; let followK = 0;
 function resize() {
   const W = innerWidth, H = innerHeight; renderer.setSize(W, H, false);
   const r = small() ? { x: 0, y: 96, w: W, h: H - 170 } : { x: 0, y: 60, w: W, h: H - 110 };
@@ -666,6 +668,7 @@ function resize() {
 }
 function applyCam() {
   const W = innerWidth, H = innerHeight; let u = base.u, cx = base.fx, cy = base.fy;
+  if (followK > 0) { WK.getWorldPosition(fvv); fvv.y += 1.0; fvv.applyMatrix4(camera.matrixWorldInverse); u = base.u * (1 - .42 * followK); cx += (fvv.x - cx) * followK * .9; cy += (fvv.y - cy) * followK * .9; }
   if (zoomK > 0) { scr.getWorldPosition(cvv).applyMatrix4(camera.matrixWorldInverse); const uz = Math.min(0.5 / W, 0.3 / H) * 0.85, e = zoomK; u = base.u * Math.pow(uz / base.u, e); const k = (u / base.u) * (1 - e); cx = cvv.x + (base.fx - cvv.x) * k; cy = cvv.y + (base.fy - cvv.y) * k; }
   camera.left = cx - W * u / 2; camera.right = cx + W * u / 2; camera.top = cy + H * u / 2; camera.bottom = cy - H * u / 2; camera.updateProjectionMatrix();
 }
@@ -679,12 +682,12 @@ function frame() {
   ticks.forEach(f => f(t));
   if (started) sq += dt;
   seqPos(sq, gp); guide.position.x = gp.x; guide.position.z = gp.z;
-  { WK.visible = started; const k = Math.min(1, sq / W_END), WA_ = .12, WB_ = .15, vm = 1 / (1 - WA_ / 2 - WB_ / 2), e = k < WA_ ? vm * k * k / (2 * WA_) : k < 1 - WB_ ? vm * (WA_ / 2 + k - WA_) : 1 - vm * (1 - k) * (1 - k) / (2 * WB_); wPrev.copy(WK.position); WK.position.lerpVectors(W_A, W_B, e); if (started) wPh += Math.abs(wPrev.sub(WK.position).dot(W_AX)) / .78;
-    const walking = started && k < .97, ph = wPh; const want = walking ? 'walk1' : 'present'; const fr = ph % 1, pass = (1 - Math.abs(1 - 2 * fr)) * .8 + (.5 - .5 * Math.cos(fr * Math.PI * 2)) * .2; LEG.value += ((walking ? -.12 + .32 * pass : 0) - LEG.value) * Math.min(1, dt * (walking ? 30 : 8)); HAIR.value = ph * Math.PI * 2 - 1.1;
+  { WK.visible = started; const k = Math.min(1, sq / W_END), WA_ = .12, WB_ = .15, vm = 1 / (1 - WA_ / 2 - WB_ / 2), e = k < WA_ ? vm * k * k / (2 * WA_) : k < 1 - WB_ ? vm * (WA_ / 2 + k - WA_) : 1 - vm * (1 - k) * (1 - k) / (2 * WB_); wPrev.copy(WK.position); WK.position.lerpVectors(W_A, W_B, e); if (started) wPh += Math.abs(wPrev.sub(WK.position).dot(W_AX)) / .75;
+    const walking = started && k < .97, ph = wPh; const want = walking ? 'walk1' : 'present'; const tri = 1 - Math.abs(1 - 2 * (ph % 1)), pass = 1 - Math.cos(tri * Math.PI / 2); LEG.value = walking ? -.06 + .38 * pass : LEG.value * Math.max(0, 1 - dt * 8); ARM.value = walking ? .11 * Math.cos(ph * Math.PI) : ARM.value * Math.max(0, 1 - dt * 6); HAIR.value = ph * Math.PI * 2 - 1.1;
     for (const n in WPOSE) { const p = WPOSE[n]; p.w += ((n === want ? 1 : 0) - p.w) * Math.min(1, dt * (walking ? 18 : 6)); p.m.material.opacity = p.w; p.m.visible = p.w > .01; }
     if (started && sq >= T_LID - .25 && !frame.clicked) { frame.clicked = true; clickNow(); }
     faceTick(t, dt, walking); leanTick(t, dt, walking); clickTick(); gestTick(t, walking, wasWalking && !walking); wasWalking = walking; const s = Math.sin(ph * Math.PI * 2);
-    if (walking) { const c = .5 - .5 * Math.cos(ph * Math.PI * 2); WB.position.y = c * .024; WB.rotation.z = -.018 + Math.sin(ph * Math.PI) * .008; WB.scale.y = 1 - (1 - c) * .004; }
+    if (walking) { const c = pass; WB.position.y = c * .01; WB.rotation.z = -.014 + Math.sin(ph * Math.PI) * .006; WB.scale.y = 1; }
     else { WB.position.y *= .9; WB.rotation.z = Math.sin(t * .55) * .01; WB.scale.y = 1 + Math.sin(t * 1.6) * .005; } }
   const moving = started && (sq < 3 || (sq > 5.8 && sq < 8));
   const face = !started ? Math.PI / 4 : sq < 3 ? Math.atan2(P_B.x - P_A.x, P_B.z - P_A.z) : sq < 5.8 ? -Math.PI / 2 : sq < 8 ? Math.atan2(P_S0.x - P_B.x, P_S0.z - P_B.z) : 0.3;
@@ -712,7 +715,8 @@ function frame() {
   if (pl < 0) setPlace(0); if (started) { plT += dt; if (plT > 2.7) { plT = 0; setPlace((pl + 1) % PLACES.length); } }
   if (wfade < 1) { wfade = Math.min(1, wfade + dt / 0.8); wB.material.opacity = sst(wfade); }
   // into the laptop
-  const z = sst((sq - T_ZOOM) / 2.4); if (z !== zoomK) { zoomK = z; applyCam(); }
+  const fk = started ? sst(sq / 1.1) * (1 - sst((sq - W_END + .9) / 1.6)) : 0;
+  const z = sst((sq - T_ZOOM) / 2.4); if (z !== zoomK || fk > 0 || followK > 0) { zoomK = z; followK = fk; applyCam(); }
   if (sq > T_ZOOM + 1.5) showDesk();
   world.rotation.y += ((small() ? 0 : mx * 0.045) * (1 - zoomK) - world.rotation.y) * Math.min(1, dt * 3);
   if (bubT > 0) { bubT -= dt; if (bubT <= 0 || zoomK > 0.15) bubble.classList.remove('show'); bubAt(bv); bv.project(camera); bubble.style.transform = `translate(${(bv.x + 1) / 2 * innerWidth}px,${(1 - bv.y) / 2 * innerHeight}px) translate(-50%,-100%) translateY(-8px)`; }

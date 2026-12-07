@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#163F40;--muted:#4F7F80;--depth:#1E6E6F;--tide:#4EC6D4;--mist:#B6E6E9;--sand:#F2D9B7;--gold:#C9A46A;--soft:#DDF3F1;--line:rgba(30,110,111,.16);
-  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;--panel:400px}
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;--panel:330px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{font:16px/1.55 var(--sans);color:var(--ink);background:#EEF4F2 url(img/marble.jpg) center/cover}
@@ -31,10 +31,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* speaker notes: right column on desktop, bottom sheet on phones */
-#notes{position:fixed;z-index:4;top:16px;right:16px;bottom:16px;width:var(--panel);display:flex;flex-direction:column;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(30,110,111,.55);overflow:hidden}
-#notes .scroll{flex:1;overflow:auto;padding:24px 26px 18px}
+#notes{position:fixed;z-index:4;top:auto;right:16px;bottom:16px;max-height:min(66vh,580px);font-size:.9rem;width:var(--panel);display:flex;flex-direction:column;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(30,110,111,.55);overflow:hidden}
+#notes .scroll{flex:1;overflow:auto;padding:18px 20px 14px}
 .eb{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
-#notes h1{font:600 1.75rem/1.12 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+#notes h1{font:600 1.4rem/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
 .role{color:var(--muted);font-weight:500;margin:0 0 14px;font-size:.95rem}
 #body p{margin:0 0 10px}
 #body ul{margin:0 0 12px;padding-left:18px}#body li{margin:0 0 7px}
@@ -86,9 +86,9 @@ button{font:inherit;cursor:pointer;color:inherit}
   :root{--panel:0px}
   .top{right:0;padding:12px 14px}
   .tl .pill span{display:none}
-  #notes{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:min(48vh,440px);border-radius:20px}
+  #notes{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:min(38vh,330px);max-height:none;border-radius:20px}
   #notes .scroll{padding:18px 18px 12px}
-  #notes h1{font-size:1.4rem}
+  #notes h1{font-size:1.2rem}
   .dots{display:none}.ctrl{justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -344,12 +344,12 @@ plant(-4.9, -2.3, 1.15); plant(7.2, -2.2, 1.3); plant(-7.6, .4, 1.4);
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff1d6 })); bulb.position.set(x, 4.5, 2.4); scene.add(bulb); });
 
 /* her: the painted portrait, standing beside the screen */
-const her = new THREE.Group(); her.position.set(-6.2, 0, .05); her.scale.setScalar(1.08); scene.add(her);
+const her = new THREE.Group(); her.position.set(-5.4, 0, .05); her.scale.setScalar(1.08); scene.add(her);
 const body = new THREE.Group(); her.add(body);
 /* three painted poses; each plane is anchored at her hips so switching poses doesn't jump */
 const HH = 1.86, POSE = {}, TL = new THREE.TextureLoader();
 /* the walk: each trouser leg swings from the hip in the vertex shader, so the legs really pass each other */
-const LEG = { value: 0 }; const HAIR = { value: 0 };
+const LEG = { value: 0 }, ARM = { value: 0 }; const HAIR = { value: 0 };
 // blink + warm smile on the presenting pose: eyelids drawn from the skin just above each eye, smile lifts the mouth corners and softly squints the eyes
 
 // presenting hand: a slow open-palm drift, plus a gesture every few seconds (offer the slide, beat for emphasis, explain toward the room)
@@ -358,9 +358,11 @@ const GESTS = [[1.6, k => [.16 * Math.sin(k * Math.PI), .10 * Math.sin(k * Math.
   [1.3, k => [.04 * Math.sin(k * Math.PI), .13 * Math.max(0, Math.sin(k * Math.PI * 2)) ** .8 * (1 - .3 * k), .08 * Math.sin(k * Math.PI * 2)]],
   [2.1, k => [-.05 * Math.sin(k * Math.PI), .22 * Math.sin(k * Math.PI) ** .7, .12 * Math.sin(k * Math.PI)]]];
 function gestTick(t, busy, kick) {
-  if (busy) { gNext = Math.max(gNext, t + .6); } else if (kick || t > gNext) { gT = t; gKind = kick ? 0 : (gKind + 1 + (Math.random() * 2 | 0)) % 3; gNext = t + GESTS[gKind][0] + 1.4 + Math.random() * 2.4; }
+  if (busy) { gNext = Math.max(gNext, t + .6); } else if (kick || t > gNext) { gT = t; gKind = kick ? 0 : (gKind + 1 + (Math.random() * 2 | 0)) % 3; gNext = t + GESTS[gKind][0] + 3 + Math.random() * 3; }
   const g = GESTS[gKind], k = (t - gT) / g[0], v = k >= 0 && k <= 1 ? g[1](k) : [0, 0, 0];
-  GEST.value.set(.03 * Math.sin(t * .9) + v[0], .025 * Math.sin(t * 1.3 + 1) + v[1], .04 * Math.sin(t * 1.1 + 2) + v[2]);
+  const te = THREE.MathUtils.smoothstep(Math.sin(t * .37) + Math.sin(t * .23 + 2) * .8, -.9, -.2);
+  const bt = (Math.max(0, Math.sin(t * 4.3)) ** 3 * .6 + Math.max(0, Math.sin(t * 2.9 + 1.3)) ** 4 * .4) * te;
+  GEST.value.set(.03 * Math.sin(t * .9) + .02 * bt + v[0], .025 * Math.sin(t * 1.3 + 1) + .07 * bt + .015 * Math.sin(t * 3.1) * te + v[1], .04 * Math.sin(t * 1.1 + 2) + .1 * bt + .03 * Math.sin(t * 6.1) * te + v[2]);
 }
 let wasWalking = false;
 const LEAN = { value: 0 };
@@ -444,8 +446,8 @@ function faceRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uBl
   texelColor = mapTexelToLinear(texelColor);
   diffuseColor *= texelColor;`); }; }
 
-function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uHr = HAIR; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
-  sh.vertexShader = 'uniform float uTh;\nuniform float uHr;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
+function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh = LEG; sh.uniforms.uAr = ARM; sh.uniforms.uHr = HAIR; sh.uniforms.uPiv = { value: new THREE.Vector2((.445 - ax) * pw, .49 * h) }; sh.uniforms.uSL = { value: new THREE.Vector2((.285 - ax) * pw, .717 * h) }; sh.uniforms.uSR = { value: new THREE.Vector2((.653 - ax) * pw, .792 * h) };
+  sh.vertexShader = 'uniform float uTh;\nuniform float uAr;\nuniform float uHr;\nuniform vec2 uPiv;\nuniform vec2 uSL;\nuniform vec2 uSR;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
   float kk = 1.0 - smoothstep(.29, .49, uv.y); float sd = smoothstep(-.035, .035, uv.x - .445);
   float an = mix(uTh, -uTh, sd) * kk; vec2 pp = transformed.xy - uPiv; float cs = cos(an), sn = sin(an);
   transformed.xy = uPiv + vec2(cs * pp.x - sn * pp.y, sn * pp.x + cs * pp.y);
@@ -453,7 +455,7 @@ function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh 
   hw *= .55 + .45 * (1.0 - smoothstep(.10, .32, uv.x));
   transformed.x += ${(h * .016).toFixed(4)} * hw * sin(uHr + (.97 - uv.y) * 9.0);
   transformed.y += ${(h * .004).toFixed(4)} * hw * cos(uHr * 2.0);
-  float aa = (uTh - .05) * .85; float yy = (1.0 - uv.y) * 1200.0;
+  float aa = uAr; float yy = (1.0 - uv.y) * 1200.0;
   float xb = (190.0 - (yy - 380.0) * .26) / 597.0;
   float wl = (1.0 - smoothstep(xb - .02, xb + .01, uv.x)) * smoothstep(.40, .43, uv.y) * (1.0 - smoothstep(.70, .73, uv.y));
   wl *= smoothstep(.03, .2, distance(transformed.xy, uSL));
@@ -467,7 +469,7 @@ function legRig(mat, pw, h, ax) { mat.onBeforeCompile = sh => { sh.uniforms.uTh 
   if (n === 'walk1') legRig(mat, pw, HH, ax); else faceRig(mat, pw, HH, ax); const m = new THREE.Mesh(g, mat); m.renderOrder = 2; body.add(m); POSE[n] = { m, w: 0 };
   TL.load('img/pose-' + n + '.webp', tx => { tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 8; mat.map = tx; mat.needsUpdate = true; }); });
 /* where she stands: two spots left of the screen; she strolls between them as slides change */
-const SPOTS = [-3.25, -2.45]; let spot = 0, goalX = SPOTS[0], walking = false, stepPh = 0, walkT = 0, face = 1, entered = false;
+const SPOTS = [-.3, 2.5, -.3, -3.2]; let spot = 0, goalX = SPOTS[0], walking = false, stepPh = 0, walkT = 0, face = 1, entered = false;
 function strollTo(x) { goalX = x; walking = Math.abs(her.position.x - x) > .02; }
 const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .5), new THREE.MeshBasicMaterial({ map: ctex(128, 64, (x) => { const g = x.createRadialGradient(64, 32, 4, 64, 32, 60); g.addColorStop(0, 'rgba(30,60,60,.42)'); g.addColorStop(1, 'rgba(30,60,60,0)'); x.setTransform(1, 0, 0, .5, 0, 16); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false }));
 blob.rotation.x = -Math.PI / 2; blob.position.set(.05, .01, .05); her.add(blob);
@@ -526,7 +528,7 @@ function go(s) { s = Math.max(0, Math.min(S - 1, s)); if (s === cur) return; con
   $('#nextTx').textContent = s === 0 ? 'Begin' : s === QA - 1 ? 'Q & A' : 'Next';
   history.replaceState(null, '', location.pathname + (s > 0 && s < QA ? '?c=' + (s - 1) : '') + (/[?&]in=1/.test(location.search) ? (s > 0 && s < QA ? '&in=1' : '?in=1') : ''));
   swapTo = s; swapAt = performance.now(); swapped = first;
-  if (entered && !first) { spot = 1 - spot; if (!walking) { clickNow(); setTimeout(() => strollTo(SPOTS[spot]), reduce ? 0 : 380); } else strollTo(SPOTS[spot]); }
+  if (entered && !first) { spot = (spot + 1) % SPOTS.length; if (!walking) { clickNow(); setTimeout(() => strollTo(SPOTS[spot]), reduce ? 0 : 380); } else strollTo(SPOTS[spot]); }
   if (first) drawSlide(s).then(() => { slideTex.needsUpdate = true; });
   // the pointer moves to the slide's title
   dotFrom.copy(dotTo); dotTo.set(s === 0 || s === QA ? (Math.random() - .5) * .8 : .25 + Math.random() * .5, s === 0 || s === QA ? .2 : .55 - Math.random() * .3); dotT = 0; }
@@ -560,11 +562,11 @@ function frame() {
   // her motion: an unhurried walk (two strides, soft bob and sway), then a warm presenting stance that breathes and shifts weight
   const dt = Math.min(.05, t - (frame.lt || t)); frame.lt = t;
   const dx = goalX - her.position.x;
-  if (walking) { walkT += dt; const v = .72 * Math.min(1, .35 + walkT * 1.6) * Math.min(1, .3 + Math.abs(dx) * 2.2) * dt * (reduce ? 3 : 1), x0 = her.position.x; if (Math.abs(dx) <= v) { her.position.x = goalX; walking = false; } else { her.position.x += Math.sign(dx) * v; face = Math.sign(dx); } stepPh += Math.abs(her.position.x - x0) / .59; } else walkT = 0;
-  const want = walking ? 'walk1' : 'present'; const fr = stepPh % 1, pass = (1 - Math.abs(1 - 2 * fr)) * .8 + (.5 - .5 * Math.cos(fr * Math.PI * 2)) * .2; LEG.value += ((walking ? -.12 + .32 * pass : 0) - LEG.value) * Math.min(1, dt * (walking ? 30 : 8)); HAIR.value = stepPh * Math.PI * 2 - 1.1;
+  if (walking) { walkT += dt; const v = .7 * Math.min(1, .35 + walkT * 1.6) * Math.min(1, .3 + Math.abs(dx) * 2.2) * dt * (reduce ? 3 : 1), x0 = her.position.x; if (Math.abs(dx) <= v) { her.position.x = goalX; walking = false; } else { her.position.x += Math.sign(dx) * v; face = Math.sign(dx); } stepPh += Math.abs(her.position.x - x0) / .62; } else walkT = 0;
+  const want = walking ? 'walk1' : 'present'; const tri = 1 - Math.abs(1 - 2 * (stepPh % 1)), pass = 1 - Math.cos(tri * Math.PI / 2); LEG.value = walking ? -.06 + .38 * pass : LEG.value * Math.max(0, 1 - dt * 8); ARM.value = walking ? .11 * Math.cos(stepPh * Math.PI) : ARM.value * Math.max(0, 1 - dt * 6); HAIR.value = stepPh * Math.PI * 2 - 1.1;
   for (const n in POSE) { const p = POSE[n]; const tgt = n === want ? 1 : 0; p.w += (tgt - p.w) * Math.min(1, dt * (walking ? 18 : 7)); p.m.material.opacity = p.w; p.m.visible = p.w > .01; }
   const sc = walking ? face : 1; body.scale.x += (sc - body.scale.x) * Math.min(1, dt * 10);
-  if (walking) { const c = .5 - .5 * Math.cos(stepPh * Math.PI * 2); body.position.y += (c * .022 - body.position.y) * Math.min(1, dt * 20); body.rotation.z += (-.018 + Math.sin(stepPh * Math.PI) * .008 - body.rotation.z) * Math.min(1, dt * 8); body.scale.y = 1 - (1 - c) * .004; }
+  if (walking) { const c = pass; body.position.y += (c * .01 - body.position.y) * Math.min(1, dt * 20); body.rotation.z += (-.014 + Math.sin(stepPh * Math.PI) * .006 - body.rotation.z) * Math.min(1, dt * 8); body.scale.y = 1; }
   else { body.position.y += (0 - body.position.y) * .1; body.rotation.z = Math.sin(t * .55) * .01 + Math.sin(t * 1.3) * .003; body.scale.y = 1 + Math.sin(t * 1.6) * .005; body.position.x = Math.sin(t * .55) * .02; }
   blob.position.x = body.position.x;
   faceTick(t, dt, walking); gazeTick(t, dt, walking); leanTick(t, dt, walking); clickTick(); gestTick(t, walking, wasWalking && !walking); wasWalking = walking;
